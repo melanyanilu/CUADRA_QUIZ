@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creators of Culture: Cuadra Quiz</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond for refined editorial display & Inter for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F4EE',
+            ivory: '#FCFBF8',
+            sand: '#ECE6DA',
+            espresso: '#231D18',
+            umber: '#5C5248',
+            terracotta: '#B55D3D',
+            terracottaDark: '#94472B',
+            ochre: '#C28A38',
+            sage: '#4F6D58',
+            sageLight: '#E7EFE9',
+            borderWarm: '#DFD7C8'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle editorial animations and clean tactile states */
+    body {
+      background-color: #F7F4EE;
+      color: #231D18;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .option-card {
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #B55D3D;
+      background-color: #FFFDF9;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- Top Editorial Header -->
+  <header class="w-full border-b border-borderWarm bg-ivory/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button id="homeLogoBtn" type="button" class="text-left group focus:outline-none">
+        <div class="text-[11px] uppercase tracking-[0.2em] text-umber font-medium">
+          León, Guanajuato · Savoir-Faire
+        </div>
+        <div class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-espresso group-hover:text-terracotta transition-colors">
+          Creators of Culture: Cuadra Quiz
+        </div>
+      </button>
+
+      <!-- Right Controls: Language Switcher & Reset/Lobby -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="langToggleGroup" class="inline-flex rounded-full border border-borderWarm bg-cream p-0.5" role="group" aria-label="Language selector">
+          <button type="button" data-lang="en" class="lang-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors">
+            EN
+          </button>
+          <button type="button" data-lang="es" class="lang-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors">
+            ES
+          </button>
+        </div>
+        <button id="exitToSetupBtn" type="button" class="hidden px-3.5 py-1.5 rounded-full text-xs font-medium border border-borderWarm bg-cream text-umber hover:text-espresso hover:border-espresso transition-colors">
+          <!-- Text populated dynamically -->
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== SETUP / LOBBY SCREEN ==================== -->
+    <section id="setupScreen" class="fade-in space-y-8">
+      <!-- Hero Editorial Intro -->
+      <div class="bg-ivory border border-borderWarm rounded-2xl p-6 sm:p-10 shadow-sm">
+        <div class="max-w-3xl">
+          <p id="heroSubtitle" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-2"></p>
+          <h1 id="heroTitle" class="font-editorial text-3xl sm:text-5xl font-semibold text-espresso leading-tight mb-4"></h1>
+          <p id="heroDesc" class="text-sm sm:text-base text-umber leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Configuration Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- 1. Game Mode & Theme Filter -->
+        <div class="lg:col-span-2 bg-ivory border border-borderWarm rounded-2xl p-6 sm:p-7 space-y-6">
+          <div>
+            <h2 id="modeHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-3"></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" data-mode="all" class="mode-btn p-4 rounded-xl border text-left transition-all">
+                <div class="font-semibold text-sm text-espresso mb-1" id="modeAllTitle"></div>
+                <div class="text-xs text-umber" id="modeAllDesc"></div>
+              </button>
+              <button type="button" data-mode="quick" class="mode-btn p-4 rounded-xl border text-left transition-all">
+                <div class="font-semibold text-sm text-espresso mb-1" id="modeQuickTitle"></div>
+                <div class="text-xs text-umber" id="modeQuickDesc"></div>
+              </button>
+              <button type="button" data-mode="theme" class="mode-btn p-4 rounded-xl border text-left transition-all">
+                <div class="font-semibold text-sm text-espresso mb-1" id="modeThemeTitle"></div>
+                <div class="text-xs text-umber" id="modeThemeDesc"></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Theme Selector (Shown when 'By Theme' is selected) -->
+          <div id="themeSelectorBox" class="hidden pt-2 border-t border-borderWarm/70">
+            <label id="selectThemeLabel" class="block text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-3"></label>
+            <div id="themeChips" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Players & Timer Options -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-borderWarm/70">
+            <!-- Players Mode -->
+            <div>
+              <h3 id="playersHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-2.5"></h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-players="solo" class="player-mode-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all"></button>
+                <button type="button" data-players="duo" class="player-mode-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all"></button>
+              </div>
+              <!-- Custom Player Names for 2-Player Pass-and-Play -->
+              <div id="duoNamesBox" class="hidden mt-3 space-y-2">
+                <input id="p1NameInput" type="text" class="w-full px-3.5 py-2 rounded-lg border border-borderWarm bg-cream text-sm text-espresso focus:outline-none focus:border-terracotta" />
+                <input id="p2NameInput" type="text" class="w-full px-3.5 py-2 rounded-lg border border-borderWarm bg-cream text-sm text-espresso focus:outline-none focus:border-terracotta" />
+              </div>
+            </div>
+
+            <!-- Timer Toggle -->
+            <div>
+              <h3 id="timerHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-2.5"></h3>
+              <div class="flex items-center justify-between p-3.5 rounded-xl border border-borderWarm bg-cream/60">
+                <div>
+                  <div id="timerLabel" class="text-sm font-medium text-espresso"></div>
+                  <div id="timerSub" class="text-xs text-umber"></div>
+                </div>
+                <button id="timerToggleBtn" type="button" role="switch" aria-checked="false" class="w-12 h-7 rounded-full transition-colors p-1 bg-borderWarm">
+                  <span id="timerKnob" class="block w-5 h-5 rounded-full bg-ivory shadow transition-transform translate-x-0"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Summary Card & Launch CTA -->
+        <div class="bg-ivory border border-borderWarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <h2 id="briefHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold"></h2>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between py-2 border-b border-borderWarm/60">
+                <span class="text-umber" id="summaryModeLabel"></span>
+                <span class="font-medium text-espresso" id="summaryModeVal"></span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-borderWarm/60">
+                <span class="text-umber" id="summaryCountLabel"></span>
+                <span class="font-medium text-espresso" id="summaryCountVal"></span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-borderWarm/60">
+                <span class="text-umber" id="summaryPlayersLabel"></span>
+                <span class="font-medium text-espresso" id="summaryPlayersVal"></span>
+              </div>
+              <div class="flex justify-between py-2">
+                <span class="text-umber" id="summaryTimerLabel"></span>
+                <span class="font-medium text-espresso" id="summaryTimerVal"></span>
+              </div>
+            </div>
+          </div>
+
+          <button id="startQuizBtn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-terracotta hover:bg-terracottaDark text-ivory font-medium text-sm sm:text-base tracking-wide transition-colors shadow-sm">
+            <!-- Populated dynamically -->
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE QUIZ SCREEN ==================== -->
+    <section id="quizScreen" class="hidden fade-in space-y-6">
+      <!-- Top Status & Scoreboard Bar -->
+      <div class="bg-ivory border border-borderWarm rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Progress Counter -->
+          <div class="flex items-center gap-3">
+            <span id="questionCounter" class="text-xs sm:text-sm font-semibold text-espresso"></span>
+            <span id="activeTurnBadge" class="hidden px-2.5 py-1 rounded-full text-xs font-medium bg-ochre/15 text-espresso border border-ochre/30"></span>
+          </div>
+
+          <!-- Streak & Timer -->
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-umber">
+              <span id="streakLabel"></span>
+              <span id="streakValue" class="px-2 py-0.5 rounded-md bg-sand text-espresso font-semibold">0</span>
+            </div>
+            <div id="timerBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-cream border border-borderWarm text-espresso">
+              <span>⏱</span>
+              <span id="timerSeconds">25s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-terracotta transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Live Scoreboard -->
+        <div id="scoreboardRow" class="flex flex-wrap items-center gap-2.5 pt-1"></div>
+      </div>
+
+      <!-- Question & Story Panel Card -->
+      <div class="bg-ivory border border-borderWarm rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <!-- Theme Banner -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="qThemeBanner" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide border"></span>
+          <span id="qNumberTag" class="text-xs text-umber font-medium"></span>
+        </div>
+
+        <!-- Question Prompt -->
+        <h2 id="questionText" class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso leading-snug"></h2>
+
+        <!-- 5 Options (A-E) -->
+        <div id="optionsList" class="grid grid-cols-1 gap-3"></div>
+
+        <!-- Instant Feedback & Story Panel -->
+        <div id="storyPanel" class="hidden rounded-xl border border-borderWarm bg-cream p-5 sm:p-6 space-y-3 fade-in">
+          <div class="flex items-center justify-between gap-2">
+            <div id="feedbackStatus" class="text-sm font-semibold"></div>
+            <div id="correctAnswerPill" class="text-xs font-medium px-2.5 py-1 rounded-full bg-ivory border border-borderWarm text-umber"></div>
+          </div>
+          <div class="pt-1 border-t border-borderWarm/70">
+            <div id="storyHeading" class="text-[11px] uppercase tracking-[0.16em] text-umber font-semibold mb-1"></div>
+            <p id="storyText" class="text-sm text-espresso/90 leading-relaxed"></p>
+            <p id="storyCaption" class="text-xs italic text-umber mt-2"></p>
+          </div>
+        </div>
+
+        <!-- Next / Finish Action -->
+        <div class="flex justify-end pt-2">
+          <button id="nextQuestionBtn" type="button" disabled class="px-6 py-3 rounded-xl bg-espresso text-ivory text-sm font-medium disabled:opacity-35 disabled:cursor-not-allowed hover:bg-terracotta transition-colors">
+            <!-- Populated dynamically -->
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SUMMARY & REVIEW SCREEN ==================== -->
+    <section id="summaryScreen" class="hidden fade-in space-y-6">
+      <div class="bg-ivory border border-borderWarm rounded-2xl p-6 sm:p-9 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-borderWarm pb-6">
+          <div>
+            <p id="summaryKicker" class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-1"></p>
+            <h2 id="summaryTitle" class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso"></h2>
+          </div>
+          <div class="flex gap-3">
+            <button id="playAgainBtn" type="button" class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-ivory text-sm font-medium transition-colors"></button>
+            <button id="changeSettingsBtn" type="button" class="px-5 py-2.5 rounded-xl border border-borderWarm bg-cream hover:border-espresso text-espresso text-sm font-medium transition-colors"></button>
+          </div>
+        </div>
+
+        <!-- Final Scoreboard Cards -->
+        <div id="finalScoresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Accuracy Breakdown by Theme -->
+        <div class="space-y-3 pt-2">
+          <h3 id="themeBreakdownHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold"></h3>
+          <div id="themeBreakdownList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Missed Questions Review -->
+      <div class="bg-ivory border border-borderWarm rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="missedHeading" class="font-editorial text-2xl font-semibold text-espresso"></h3>
+          <span id="missedCountBadge" class="text-xs font-medium px-3 py-1 rounded-full bg-sand text-umber"></span>
+        </div>
+        <div id="missedList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="w-full border-t border-borderWarm bg-ivory/70 py-4 px-4 sm:px-6 text-center text-xs text-umber">
+    <span id="footerText"></span>
+  </footer>
+
+  <!-- ==================== FULL 36-QUESTION BANK & APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * Complete 36-question bank across all 6 themes (6 questions each).
+     * Every item includes English (matching the case study / quiz bank) and Spanish translations.
+     * Options are strictly A through E, with exact answer key and story explanations.
+     */
+    const THEMES = [
+      {
+        id: 'Chronological',
+        en: 'Chronological',
+        es: 'Cronología',
+        badgeClass: 'bg-terracotta/12 text-terracotta border-terracotta/30',
+        barClass: 'bg-terracotta'
+      },
+      {
+        id: 'Myth & Legend',
+        en: 'Myth & Legend',
+        es: 'Mito y Leyenda',
+        badgeClass: 'bg-ochre/15 text-espresso border-ochre/35',
+        barClass: 'bg-ochre'
+      },
+      {
+        id: 'Star',
+        en: 'Star',
+        es: 'Estrella y Cultura',
+        badgeClass: 'bg-sage/15 text-sage border-sage/30',
+        barClass: 'bg-sage'
+      },
+      {
+        id: 'Numeral',
+        en: 'Numeral',
+        es: 'Cifras y Escala',
+        badgeClass: 'bg-espresso/10 text-espresso border-espresso/25',
+        barClass: 'bg-espresso'
+      },
+      {
+        id: 'Art de vivre',
+        en: 'Art de vivre',
+        es: 'Art de vivre',
+        badgeClass: 'bg-terracotta/10 text-espresso border-terracotta/25',
+        barClass: 'bg-terracottaDark'
+      },
+      {
+        id: 'Sciences and technical',
+        en: 'Sciences and technical',
+        es: 'Ciencia y Técnica',
+        badgeClass: 'bg-sage/12 text-espresso border-sage/35',
+        barClass: 'bg-sage'
+      }
+    ];
+
+    const QUESTIONS = [
+      // ---------------- CHRONOLOGICAL (1-6) ----------------
+      {
+        id: 'chr-1',
+        theme: 'Chronological',
+        num: 1,
+        correct: 'B',
+        q: {
+          en: 'In which year was Cuadra founded?',
+          es: '¿En qué año se fundó Cuadra?'
+        },
+        options: {
+          en: { A: '1983', B: '1991', C: '1995', D: '1998', E: '2007' },
+          es: { A: '1983', B: '1991', C: '1995', D: '1998', E: '2007' }
+        },
+        story: {
+          en: 'On 28 June 1991 the Cuadra brothers made the first batch of exotic-leather boots in León, Guanajuato, the footwear city. A year later their production had multiplied by five.',
+          es: 'El 28 de junio de 1991 los hermanos Cuadra elaboraron el primer lote de botas de piel exótica en León, Guanajuato, la ciudad del calzado. Un año después su producción se había multiplicado por cinco.'
+        },
+        photo: {
+          en: 'Photo credit: León, the first boots or a store',
+          es: 'Foto: León, las primeras botas o una tienda'
+        }
+      },
+      {
+        id: 'chr-2',
+        theme: 'Chronological',
+        num: 2,
+        correct: 'C',
+        q: {
+          en: 'In which year did Cuadra start exporting?',
+          es: '¿En qué año comenzó Cuadra a exportar?'
+        },
+        options: {
+          en: { A: '1991', B: '1992', C: '1993', D: '1995', E: '1998' },
+          es: { A: '1991', B: '1992', C: '1993', D: '1995', E: '1998' }
+        },
+        story: {
+          en: 'Exports began in 1993, first to the United States and later to Italy, France, Norway and Switzerland, taking Mexican boot-making craft abroad.',
+          es: 'Las exportaciones comenzaron en 1993, primero a Estados Unidos y más tarde a Italia, Francia, Noruega y Suiza, llevando al extranjero la artesanía zapatera mexicana.'
+        },
+        photo: {
+          en: 'Photo credit: León, the first boots or a store',
+          es: 'Foto: León, las primeras botas o una tienda'
+        }
+      },
+      {
+        id: 'chr-3',
+        theme: 'Chronological',
+        num: 3,
+        correct: 'C',
+        q: {
+          en: 'In which year did Cuadra open its first stores?',
+          es: '¿En qué año abrió Cuadra sus primeras tiendas?'
+        },
+        options: {
+          en: { A: '1991', B: '1993', C: '1995', D: '2001', E: '2007' },
+          es: { A: '1991', B: '1993', C: '1995', D: '2001', E: '2007' }
+        },
+        story: {
+          en: 'The first Cuadra stores opened in 1995, in León and Mexico City, giving the brand a direct link with its customers.',
+          es: 'Las primeras tiendas Cuadra abrieron en 1995, en León y en la Ciudad de México, brindando a la marca un vínculo directo con sus clientes.'
+        },
+        photo: {
+          en: 'Photo credit: León, the first boots or a store',
+          es: 'Foto: León, las primeras botas o una tienda'
+        }
+      },
+      {
+        id: 'chr-4',
+        theme: 'Chronological',
+        num: 4,
+        correct: 'A',
+        q: {
+          en: 'Which line launched in 1998, according to Cuadra’s official timeline?',
+          es: '¿Qué línea se lanzó en 1998 según la cronología oficial de Cuadra?'
+        },
+        options: {
+          en: { A: 'Franco Cuadra', B: 'Cuadra Racing', C: 'Casa Cuadra', D: 'Cuadra Kids', E: 'La Potosina' },
+          es: { A: 'Franco Cuadra', B: 'Cuadra Racing', C: 'Casa Cuadra', D: 'Cuadra Kids', E: 'La Potosina' }
+        },
+        story: {
+          en: 'Franco Cuadra brought dress shoes of Italian inspiration and Mexican comfort. Cuadra’s own timeline dates it to 1998, although a press feature gives 2001.',
+          es: 'Franco Cuadra aportó calzado de vestir de inspiración italiana y comodidad mexicana. La cronología oficial de Cuadra lo sitúa en 1998, aunque una nota de prensa menciona 2001.'
+        },
+        photo: {
+          en: 'Photo credit: León, the first boots or a store',
+          es: 'Foto: León, las primeras botas o una tienda'
+        }
+      },
+      {
+        id: 'chr-5',
+        theme: 'Chronological',
+        num: 5,
+        correct: 'B',
+        q: {
+          en: 'In which US city did Cuadra open its first store in 2012?',
+          es: '¿En qué ciudad de EE. UU. abrió Cuadra su primera tienda en 2012?'
+        },
+        options: {
+          en: { A: 'Las Vegas', B: 'Chicago', C: 'Houston', D: 'Dallas', E: 'Los Angeles' },
+          es: { A: 'Las Vegas', B: 'Chicago', C: 'Houston', D: 'Dallas', E: 'Los Ángeles' }
+        },
+        story: {
+          en: 'The first US store opened on 15 November 2012 at Water Tower Place. A Lpas Vegas store followed in 2013 at the Shoppes at the Palazzo.',
+          es: 'La primera tienda en EE. UU. abrió el 15 de noviembre de 2012 en Water Tower Place. Le siguió una tienda en Las Vegas en 2013 en The Shoppes at the Palazzo.'
+        },
+        photo: {
+          en: 'Photo credit: León, the first boots or a store',
+          es: 'Foto: León, las primeras botas o una tienda'
+        }
+      },
+      {
+        id: 'chr-6',
+        theme: 'Chronological',
+        num: 6,
+        correct: 'D',
+        q: {
+          en: 'In which year did Francisco Cuadra receive the San Crispín de Oro?',
+          es: '¿En qué año recibió Francisco Cuadra el San Crispín de Oro?'
+        },
+        options: {
+          en: { A: '2012', B: '2014', C: '2018', D: '2022', E: '2024' },
+          es: { A: '2012', B: '2014', C: '2018', D: '2022', E: '2024' }
+        },
+        story: {
+          en: 'The San Crispín de Oro is the top prize of the footwear industry. Francisco Cuadra received it in 2022, thirty-one years after the first boots.',
+          es: 'El San Crispín de Oro es el máximo galardón de la industria del calzado. Francisco Cuadra lo recibió en 2022, treinta y un años después de las primeras botas.'
+        },
+        photo: {
+          en: 'Photo credit: León, the first boots or a store',
+          es: 'Foto: León, las primeras botas o una tienda'
+        }
+      },
+
+      // ---------------- MYTH & LEGEND (1-6) ----------------
+      {
+        id: 'myth-1',
+        theme: 'Myth & Legend',
+        num: 1,
+        correct: 'B',
+        q: {
+          en: 'What was the name of the shop that Don Agustín opened in León?',
+          es: '¿Cómo se llamaba la tienda que Don Agustín abrió en León?'
+        },
+        options: {
+          en: { A: 'La Tapatía', B: 'La Potosina', C: 'La Leonesa', D: 'El Zapatero', E: 'La Guanajuatense' },
+          es: { A: 'La Tapatía', B: 'La Potosina', C: 'La Leonesa', D: 'El Zapatero', E: 'La Guanajuatense' }
+        },
+        story: {
+          en: 'Don Agustín Cuadra opened La Potosina in 1936. A store with the same name later opened as a tribute to him, decorated with wood carvings.',
+          es: 'Don Agustín Cuadra abrió La Potosina en 1936. Más adelante se abrió una tienda con el mismo nombre en su honor, decorada con tallas en madera.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+      {
+        id: 'myth-2',
+        theme: 'Myth & Legend',
+        num: 2,
+        correct: 'D',
+        q: {
+          en: 'Which state did Don Agustín come from?',
+          es: '¿De qué estado provenía Don Agustín?'
+        },
+        options: {
+          en: { A: 'Jalisco', B: 'Zacatecas', C: 'Michoacán', D: 'San Luis Potosí', E: 'Durango' },
+          es: { A: 'Jalisco', B: 'Zacatecas', C: 'Michoacán', D: 'San Luis Potosí', E: 'Durango' }
+        },
+        story: {
+          en: 'He arrived in León in 1936 from San Luis Potosí, and the name of his shop, La Potosina, recalls that origin.',
+          es: 'Llegó a León en 1936 desde San Luis Potosí, y el nombre de su tienda, La Potosina, recuerda ese origen.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+      {
+        id: 'myth-3',
+        theme: 'Myth & Legend',
+        num: 3,
+        correct: 'D',
+        q: {
+          en: 'Who opened the family’s first shop in León?',
+          es: '¿Quién abrió la primera tienda de la familia en León?'
+        },
+        options: {
+          en: { A: 'Francisco Cuadra', B: 'Fernando Cuadra', C: 'Héctor Cuadra', D: 'Agustín Cuadra Suárez', E: 'Ignacio Cuadra' },
+          es: { A: 'Francisco Cuadra', B: 'Fernando Cuadra', C: 'Héctor Cuadra', D: 'Agustín Cuadra Suárez', E: 'Ignacio Cuadra' }
+        },
+        story: {
+          en: 'A lover of wildlife, Don Agustín Cuadra Suárez passed on to his children the admiration for exotic skins that would later define the brand.',
+          es: 'Apasionado de la vida silvestre, Don Agustín Cuadra Suárez transmitió a sus hijos la admiración por las pieles exóticas que más tarde definiría la marca.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+      {
+        id: 'myth-4',
+        theme: 'Myth & Legend',
+        num: 4,
+        correct: 'C',
+        q: {
+          en: 'How many siblings grew up around the family business?',
+          es: '¿Cuántos hermanos crecieron en torno al negocio familiar?'
+        },
+        options: {
+          en: { A: '5', B: '7', C: '9', D: '11', E: '12' },
+          es: { A: '5', B: '7', C: '9', D: '11', E: '12' }
+        },
+        story: {
+          en: 'Nine siblings grew up around the family business; the Cuadra brothers learned the trade of commerce, began with exotic skins, belts and wallets, and later joined forces to build their own factory.',
+          es: 'Nueve hermanos crecieron en torno al negocio familiar; los hermanos Cuadra aprendieron el oficio comercial, empezaron con pieles exóticas, cinturones y carteras, y luego unieron fuerzas para crear su propia fábrica.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+      {
+        id: 'myth-5',
+        theme: 'Myth & Legend',
+        num: 5,
+        correct: 'B',
+        q: {
+          en: 'What did Francisco call his 1983 stand at the Feria de León?',
+          es: '¿Cómo llamó Francisco a su stand de 1983 en la Feria de León?'
+        },
+        options: {
+          en: { A: 'The House of Boots', B: 'The Largest Shoe Store in the World', C: 'The Leather Palace', D: 'The Golden Boot', E: 'Shoes of León' },
+          es: { A: 'La Casa de las Botas', B: 'La Zapatería Más Grande del Mundo', C: 'El Palacio de la Piel', D: 'La Bota Dorada', E: 'Calzado de León' }
+        },
+        story: {
+          en: 'Francisco built a stand with a bold name ("The Largest Shoe Store in the World") and sold out. The story is told as the founding legend of the house.',
+          es: 'Francisco levantó un stand con un nombre audaz ("La Zapatería Más Grande del Mundo") y agotó todo. El relato se cuenta como la leyenda fundacional de la casa.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+      {
+        id: 'myth-6',
+        theme: 'Myth & Legend',
+        num: 6,
+        correct: 'A',
+        q: {
+          en: 'How was the 1983 stand filled with shoes?',
+          es: '¿Cómo se llenó de calzado el stand de 1983?'
+        },
+        options: {
+          en: { A: 'With borrowed stock', B: 'With its own factory output', C: 'With Italian imports', D: 'With custom orders', E: 'With leather scraps' },
+          es: { A: 'Con mercancía prestada', B: 'Con producción de fábrica propia', C: 'Con importaciones italianas', D: 'Con pedidos a medida', E: 'Con retazos de piel' }
+        },
+        story: {
+          en: 'With no stock of his own, Francisco borrowed shoes to fill the stand and sold everything. It is the first act of the Cuadra legend.',
+          es: 'Sin inventario propio, Francisco tomó calzado prestado para llenar el stand y lo vendió todo. Es el primer acto de la leyenda de Cuadra.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+
+      // ---------------- STAR (1-6) ----------------
+      {
+        id: 'star-1',
+        theme: 'Star',
+        num: 1,
+        correct: 'B',
+        q: {
+          en: 'Which singer announced a collaboration with Cuadra Lifestyle for autumn-winter 2026?',
+          es: '¿Qué cantante anunció una colaboración con Cuadra Lifestyle para otoño-invierno 2026?'
+        },
+        options: {
+          en: { A: 'Shakira', B: 'Natalia Jiménez', C: 'Belinda', D: 'Ángela Aguilar', E: 'Paulina Rubio' },
+          es: { A: 'Shakira', B: 'Natalia Jiménez', C: 'Belinda', D: 'Ángela Aguilar', E: 'Paulina Rubio' }
+        },
+        story: {
+          en: 'Natalia Jiménez, who has built a close bond with Mexican regional music, prepared a collaboration with the León luxury brand for autumn-winter 2026.',
+          es: 'Natalia Jiménez, quien ha construido un estrecho vínculo con la música regional mexicana, preparó una colaboración con la marca de León para otoño-invierno 2026.'
+        },
+        photo: {
+          en: 'Photo credit: the collaborator or the leather of the house',
+          es: 'Foto: la colaboradora o la piel de la casa'
+        }
+      },
+      {
+        id: 'star-2',
+        theme: 'Star',
+        num: 2,
+        correct: 'B',
+        q: {
+          en: 'What is Natalia Jiménez’s nationality?',
+          es: '¿Cuál es la nacionalidad de Natalia Jiménez?'
+        },
+        options: {
+          en: { A: 'Mexican', B: 'Spanish', C: 'Colombian', D: 'Argentine', E: 'Chilean' },
+          es: { A: 'Mexicana', B: 'Española', C: 'Colombiana', D: 'Argentina', E: 'Chilena' }
+        },
+        story: {
+          en: 'Born in Spain, she has made Mexican music and culture part of her public image, which makes a partnership with a Mexican house natural.',
+          es: 'Nacida en España, ha hecho de la música y la cultura mexicanas parte de su imagen pública, lo que hace natural una alianza con una casa mexicana.'
+        },
+        photo: {
+          en: 'Photo credit: the collaborator or the leather of the house',
+          es: 'Foto: la colaboradora o la piel de la casa'
+        }
+      },
+      {
+        id: 'star-3',
+        theme: 'Star',
+        num: 3,
+        correct: 'A',
+        q: {
+          en: 'Which album did she dedicate to the Guanajuato composer José Alfredo Jiménez?',
+          es: '¿Qué álbum dedicó al compositor guanajuatense José Alfredo Jiménez?'
+        },
+        options: {
+          en: { A: 'De Jiménez a Jiménez', B: 'Cowboy Carter', C: 'Corazón Mexicano', D: 'Tributo Charro', E: 'Camino a Dolores' },
+          es: { A: 'De Jiménez a Jiménez', B: 'Cowboy Carter', C: 'Corazón Mexicano', D: 'Tributo Charro', E: 'Camino a Dolores' }
+        },
+        story: {
+          en: 'In 2024 she travelled to Guanajuato to work on "De Jiménez a Jiménez", a tribute to one of Mexico’s greatest composers.',
+          es: 'En 2024 viajó a Guanajuato para trabajar en "De Jiménez a Jiménez", un tributo a uno de los más grandes compositores de México.'
+        },
+        photo: {
+          en: 'Photo credit: the collaborator or the leather of the house',
+          es: 'Foto: la colaboradora o la piel de la casa'
+        }
+      },
+      {
+        id: 'star-4',
+        theme: 'Star',
+        num: 4,
+        correct: 'C',
+        q: {
+          en: 'Where was José Alfredo Jiménez born?',
+          es: '¿Dónde nació José Alfredo Jiménez?'
+        },
+        options: {
+          en: { A: 'León', B: 'Guanajuato city', C: 'Dolores Hidalgo', D: 'Celaya', E: 'Irapuato' },
+          es: { A: 'León', B: 'Guanajuato capital', C: 'Dolores Hidalgo', D: 'Celaya', E: 'Irapuato' }
+        },
+        story: {
+          en: 'The composer was born in Dolores Hidalgo, in the same state as Cuadra, a link that the collaboration celebrates.',
+          es: 'El compositor nació en Dolores Hidalgo, en el mismo estado que Cuadra, un lazo que la colaboración celebra.'
+        },
+        photo: {
+          en: 'Photo credit: the collaborator or the leather of the house',
+          es: 'Foto: la colaboradora o la piel de la casa'
+        }
+      },
+      {
+        id: 'star-5',
+        theme: 'Star',
+        num: 5,
+        correct: 'A',
+        q: {
+          en: 'According to Cuadra’s official story, what passion inspired Don Agustín?',
+          es: 'Según la historia oficial de Cuadra, ¿qué pasión inspiró a Don Agustín?'
+        },
+        options: {
+          en: { A: 'Wildlife', B: 'Horse racing', C: 'Music', D: 'Architecture', E: 'Aviation' },
+          es: { A: 'La vida silvestre', B: 'Las carreras de caballos', C: 'La música', D: 'La arquitectura', E: 'La aviación' }
+        },
+        story: {
+          en: 'A love of wild nature led to exotic skins, the raw material that defines Cuadra. Nature is the house’s first muse.',
+          es: 'El amor por la naturaleza silvestre llevó a las pieles exóticas, materia prima que define a Cuadra. La naturaleza es la primera musa de la casa.'
+        },
+        photo: {
+          en: 'Photo credit: the collaborator or the leather of the house',
+          es: 'Foto: la colaboradora o la piel de la casa'
+        }
+      },
+      {
+        id: 'star-6',
+        theme: 'Star',
+        num: 6,
+        correct: 'A',
+        q: {
+          en: 'Under which Cuadra banner was the collaboration announced?',
+          es: '¿Bajo qué división o línea de Cuadra se anunció la colaboración?'
+        },
+        options: {
+          en: { A: 'Cuadra Lifestyle', B: 'Franco Cuadra', C: 'Cuadra Racing', D: 'Cuadra Kids', E: 'Casa Cuadra' },
+          es: { A: 'Cuadra Lifestyle', B: 'Franco Cuadra', C: 'Cuadra Racing', D: 'Cuadra Kids', E: 'Casa Cuadra' }
+        },
+        story: {
+          en: 'The name Cuadra Lifestyle reflects the move from boots to a full lifestyle of jackets, jeans, shirts and accessories.',
+          es: 'El nombre Cuadra Lifestyle refleja el paso de las botas a un estilo de vida integral con chamarras, jeans, camisas y accesorios.'
+        },
+        photo: {
+          en: 'Photo credit: the collaborator or the leather of the house',
+          es: 'Foto: la colaboradora o la piel de la casa'
+        }
+      },
+
+      // ---------------- NUMERAL (1-6) ----------------
+      {
+        id: 'num-1',
+        theme: 'Numeral',
+        num: 1,
+        correct: 'C',
+        q: {
+          en: 'By how many times did production grow in Cuadra’s first year?',
+          es: '¿Cuántas veces se multiplicó la producción en el primer año de Cuadra?'
+        },
+        options: {
+          en: { A: 'Two', B: 'Three', C: 'Five', D: 'Ten', E: 'Twenty' },
+          es: { A: 'Dos', B: 'Tres', C: 'Cinco', D: 'Diez', E: 'Veinte' }
+        },
+        story: {
+          en: 'In the year after 28 June 1991, the production of exotic-leather boots multiplied by five.',
+          es: 'En el año posterior al 28 de junio de 1991, la producción de botas de piel exótica se multiplicó por cinco.'
+        },
+        photo: {
+          en: 'Photo credit: a Cuadra factory or store',
+          es: 'Foto: una fábrica o tienda de Cuadra'
+        }
+      },
+      {
+        id: 'num-2',
+        theme: 'Numeral',
+        num: 2,
+        correct: 'C',
+        q: {
+          en: 'How many years of Grupo Cuadra were celebrated in June 2026?',
+          es: '¿Cuántos años de Grupo Cuadra se celebraron en junio de 2026?'
+        },
+        options: {
+          en: { A: '25', B: '30', C: '35', D: '40', E: '50' },
+          es: { A: '25', B: '30', C: '35', D: '40', E: '50' }
+        },
+        story: {
+          en: 'In June 2026 the governor of Guanajuato congratulated Grupo Cuadra on its 35th anniversary.',
+          es: 'En junio de 2026 la gobernadora de Guanajuato felicitó a Grupo Cuadra por su 35.º aniversario.'
+        },
+        photo: {
+          en: 'Photo credit: a Cuadra factory or store',
+          es: 'Foto: una fábrica o tienda de Cuadra'
+        }
+      },
+      {
+        id: 'num-3',
+        theme: 'Numeral',
+        num: 3,
+        correct: 'D',
+        q: {
+          en: 'About how many stores did Cuadra have in Mexico in 2026?',
+          es: '¿Aproximadamente cuántas tiendas tenía Cuadra en México en 2026?'
+        },
+        options: {
+          en: { A: '20', B: '40', C: '60', D: '80', E: '100' },
+          es: { A: '20', B: '40', C: '60', D: '80', E: '100' }
+        },
+        story: {
+          en: 'A June 2026 press feature counts about 80 stores in Mexico, up from around 60 in an earlier company article.',
+          es: 'Un reportaje de prensa de junio de 2026 contabiliza alrededor de 80 tiendas en México, frente a unas 60 en un artículo anterior de la compañía.'
+        },
+        photo: {
+          en: 'Photo credit: a Cuadra factory or store',
+          es: 'Foto: una fábrica o tienda de Cuadra'
+        }
+      },
+      {
+        id: 'num-4',
+        theme: 'Numeral',
+        num: 4,
+        correct: 'C',
+        q: {
+          en: 'Where does Mexico rank among the world’s footwear producers?',
+          es: '¿En qué lugar se ubica México entre los productores mundiales de calzado?'
+        },
+        options: {
+          en: { A: 'Third', B: 'Fifth', C: 'Ninth', D: 'Twelfth', E: 'Fifteenth' },
+          es: { A: 'Tercero', B: 'Quinto', C: 'Noveno', D: 'Duodécimo', E: 'Decimoquinto' }
+        },
+        story: {
+          en: 'According to the president of the Guanajuato footwear chamber, Mexico is the ninth-largest footwear producer in the world.',
+          es: 'Según el presidente de la cámara del calzado de Guanajuato, México es el noveno mayor productor de calzado del mundo.'
+        },
+        photo: {
+          en: 'Photo credit: a Cuadra factory or store',
+          es: 'Foto: una fábrica o tienda de Cuadra'
+        }
+      },
+      {
+        id: 'num-5',
+        theme: 'Numeral',
+        num: 5,
+        correct: 'D',
+        q: {
+          en: 'What share of Mexico’s footwear production is concentrated in Guanajuato?',
+          es: '¿Qué porcentaje de la producción de calzado de México se concentra en Guanajuato?'
+        },
+        options: {
+          en: { A: 'Over 25%', B: 'Over 40%', C: 'Over 55%', D: 'Over 75%', E: 'Over 95%' },
+          es: { A: 'Más del 25%', B: 'Más del 40%', C: 'Más del 55%', D: 'Más del 75%', E: 'Más del 95%' }
+        },
+        story: {
+          en: 'Guanajuato, home of León, concentrates more than three quarters (over 75%) of Mexican footwear production, according to the same source.',
+          es: 'Guanajuato, sede de León, concentra más de tres cuartas partes (más del 75%) de la producción mexicana de calzado, según la misma fuente.'
+        },
+        photo: {
+          en: 'Photo credit: a Cuadra factory or store',
+          es: 'Foto: una fábrica o tienda de Cuadra'
+        }
+      },
+      {
+        id: 'num-6',
+        theme: 'Numeral',
+        num: 6,
+        correct: 'C',
+        q: {
+          en: 'How many pairs of cowboy boots did Mexican manufacturers export in 2022?',
+          es: '¿Cuántos pares de botas vaqueras exportaron los fabricantes mexicanos en 2022?'
+        },
+        options: {
+          en: { A: '3 million', B: '13 million', C: '33 million', D: '63 million', E: '93 million' },
+          es: { A: '3 millones', B: '13 millones', C: '33 millones', D: '63 millones', E: '93 millones' }
+        },
+        story: {
+          en: 'Exports of cowboy boots reached 33 million pairs in 2022 and fell to 30 million in 2023.',
+          es: 'Las exportaciones de botas vaqueras alcanzaron 33 millones de pares en 2022 y bajaron a 30 millones en 2023.'
+        },
+        photo: {
+          en: 'Photo credit: a Cuadra factory or store',
+          es: 'Foto: una fábrica o tienda de Cuadra'
+        }
+      },
+
+      // ---------------- ART DE VIVRE (1-6) ----------------
+      {
+        id: 'art-1',
+        theme: 'Art de vivre',
+        num: 1,
+        correct: 'A',
+        q: {
+          en: 'Which Mexican equestrian tradition was inscribed by UNESCO in 2016?',
+          es: '¿Qué tradición ecuestre mexicana fue inscrita por la UNESCO en 2016?'
+        },
+        options: {
+          en: { A: 'Charrería', B: 'Lucha libre', C: 'Danza de los viejitos', D: 'Rodeo texano', E: 'Corrida' },
+          es: { A: 'Charrería', B: 'Lucha libre', C: 'Danza de los viejitos', D: 'Rodeo texano', E: 'Corrida' }
+        },
+        story: {
+          en: 'UNESCO recognized charrería as intangible heritage in 2016. Its practice involves handicrafts such as leatherwork, a direct link with the boot makers of León.',
+          es: 'La UNESCO reconoció la charrería como patrimonio inmaterial en 2016. Su práctica involucra artesanías como la talabartería, un vínculo directo con los boteros de León.'
+        },
+        photo: {
+          en: 'Photo credit: charrería, mariachi or León',
+          es: 'Foto: charrería, mariachi o León'
+        }
+      },
+      {
+        id: 'art-2',
+        theme: 'Art de vivre',
+        num: 2,
+        correct: 'A',
+        q: {
+          en: 'Which Mexican music tradition was inscribed by UNESCO in 2011?',
+          es: '¿Qué tradición musical mexicana fue inscrita por la UNESCO en 2011?'
+        },
+        options: {
+          en: { A: 'Mariachi', B: 'Norteño', C: 'Banda', D: 'Marimba', E: 'Son jarocho' },
+          es: { A: 'Mariachi', B: 'Norteño', C: 'Banda', D: 'Marimba', E: 'Son jarocho' }
+        },
+        story: {
+          en: 'Mariachi songs portray love of the earth, hometown and nature, and transmit values of Mexican rural culture.',
+          es: 'Las canciones de mariachi retratan el amor a la tierra, al terruño y a la naturaleza, y transmiten valores de la cultura rural mexicana.'
+        },
+        photo: {
+          en: 'Photo credit: charrería, mariachi or León',
+          es: 'Foto: charrería, mariachi o León'
+        }
+      },
+      {
+        id: 'art-3',
+        theme: 'Art de vivre',
+        num: 3,
+        correct: 'B',
+        q: {
+          en: 'Which city is known as Mexico’s footwear city?',
+          es: '¿Qué ciudad es conocida como la capital del calzado en México?'
+        },
+        options: {
+          en: { A: 'Guadalajara', B: 'León', C: 'Puebla', D: 'Monterrey', E: 'Toluca' },
+          es: { A: 'Guadalajara', B: 'León', C: 'Puebla', D: 'Monterrey', E: 'Toluca' }
+        },
+        story: {
+          en: 'León, Guanajuato, is known as the footwear city and is the home of Cuadra, which started there in 1991.',
+          es: 'León, Guanajuato, es conocida como la ciudad del calzado y es el hogar de Cuadra, que inició allí en 1991.'
+        },
+        photo: {
+          en: 'Photo credit: charrería, mariachi or León',
+          es: 'Foto: charrería, mariachi o León'
+        }
+      },
+      {
+        id: 'art-4',
+        theme: 'Art de vivre',
+        num: 4,
+        correct: 'A',
+        q: {
+          en: 'At which fair did Francisco build his 1983 stand?',
+          es: '¿En qué feria instaló Francisco su stand de 1983?'
+        },
+        options: {
+          en: { A: 'Feria de León', B: 'Feria de San Marcos', C: 'Feria del Caballo', D: 'Feria de Tlaxcala', E: 'Feria de Zacatecas' },
+          es: { A: 'Feria de León', B: 'Feria de San Marcos', C: 'Feria del Caballo', D: 'Feria de Tlaxcala', E: 'Feria de Zacatecas' }
+        },
+        story: {
+          en: 'The Feria de León was the stage where the young seller won his first customers.',
+          es: 'La Feria de León fue el escenario donde el joven comerciante conquistó a sus primeros clientes.'
+        },
+        photo: {
+          en: 'Photo credit: charrería, mariachi or León',
+          es: 'Foto: charrería, mariachi o León'
+        }
+      },
+      {
+        id: 'art-5',
+        theme: 'Art de vivre',
+        num: 5,
+        correct: 'A',
+        q: {
+          en: 'How does Cuadra describe its Franco Cuadra line?',
+          es: '¿Cómo describe Cuadra su línea Franco Cuadra?'
+        },
+        options: {
+          en: {
+            A: 'Italian inspiration, Mexican comfort',
+            B: 'French couture, Mexican colors',
+            C: 'British tailoring, Mexican leather',
+            D: 'Spanish tradition, Mexican spirit',
+            E: 'German precision, Mexican craft'
+          },
+          es: {
+            A: 'Inspiración italiana, comodidad mexicana',
+            B: 'Alta costura francesa, colores mexicanos',
+            C: 'Sastrería británica, piel mexicana',
+            D: 'Tradición española, espíritu mexicano',
+            E: 'Precisión alemana, oficio mexicano'
+          }
+        },
+        story: {
+          en: 'A dress-shoe line launched in 1998 according to Cuadra’s timeline, mixing European design codes with comfort and Mexican craft.',
+          es: 'Una línea de calzado de vestir lanzada en 1998 según la cronología de Cuadra, que combina códigos de diseño europeo con comodidad y artesanía mexicana.'
+        },
+        photo: {
+          en: 'Photo credit: charrería, mariachi or León',
+          es: 'Foto: charrería, mariachi o León'
+        }
+      },
+      {
+        id: 'art-6',
+        theme: 'Art de vivre',
+        num: 6,
+        correct: 'A',
+        q: {
+          en: 'What did Cuadra call itself when it moved into jeans and shirts in 2010?',
+          es: '¿Cómo se definió Cuadra al incorporar jeans y camisas en 2010?'
+        },
+        options: {
+          en: { A: 'A lifestyle brand', B: 'A sportswear label', C: 'A heritage maker', D: 'A discount brand', E: 'A luxury jeweler' },
+          es: { A: 'Una marca de estilo de vida', B: 'Una firma deportiva', C: 'Un taller patrimonial', D: 'Una marca de descuentos', E: 'Una joyería de lujo' }
+        },
+        story: {
+          en: 'Jackets arrived in 2006 and jeans and shirts in 2010, when the brand began to present itself as a lifestyle.',
+          es: 'Las chamarras llegaron en 2006 y los jeans y camisas en 2010, cuando la marca comenzó a presentarse como un estilo de vida.'
+        },
+        photo: {
+          en: 'Photo credit: charrería, mariachi or León',
+          es: 'Foto: charrería, mariachi o León'
+        }
+      },
+
+      // ---------------- SCIENCES AND TECHNICAL (1-6) ----------------
+      {
+        id: 'sci-1',
+        theme: 'Sciences and technical',
+        num: 1,
+        correct: 'B',
+        q: {
+          en: 'How does Cuadra describe the natural marks on its leathers?',
+          es: '¿Cómo describe Cuadra las marcas naturales en sus pieles?'
+        },
+        options: {
+          en: {
+            A: 'Defects to hide',
+            B: 'Traces left by nature that make each piece unique',
+            C: 'Signs of low quality',
+            D: 'Printing effects',
+            E: 'Damage from transport'
+          },
+          es: {
+            A: 'Defectos por ocultar',
+            B: 'Huellas dejadas por la naturaleza que hacen única cada pieza',
+            C: 'Señales de baja calidad',
+            D: 'Efectos de impresión',
+            E: 'Daños por transporte'
+          }
+        },
+        story: {
+          en: 'The brand says the marks are far from defects: they are traces nature left on each animal, which makes every design unique.',
+          es: 'La marca afirma que lejos de ser defectos, son huellas que dejó la naturaleza en cada animal, haciendo único cada diseño.'
+        },
+        photo: {
+          en: 'Photo credit: macro of the leather',
+          es: 'Foto: macro de la piel'
+        }
+      },
+      {
+        id: 'sci-2',
+        theme: 'Sciences and technical',
+        num: 2,
+        correct: 'C',
+        q: {
+          en: 'Which leather does Cuadra call one of the most valuable and exclusive in the world?',
+          es: '¿Qué piel señala Cuadra como una de las más valiosas y exclusivas del mundo?'
+        },
+        options: {
+          en: { A: 'Bovine', B: 'Ovine', C: 'American alligator', D: 'Deer', E: 'Rabbit fur' },
+          es: { A: 'Vacuno', B: 'Ovino', C: 'Aligátor americano', D: 'Venado', E: 'Piel de conejo' }
+        },
+        story: {
+          en: 'Genuine alligator leather sits among the most valuable and exclusive in the world, according to Cuadra’s leather guide.',
+          es: 'La piel genuina de aligátor se encuentra entre las más valiosas y exclusivas del mundo, según la guía de pieles de Cuadra.'
+        },
+        photo: {
+          en: 'Photo credit: macro of the leather',
+          es: 'Foto: macro de la piel'
+        }
+      },
+      {
+        id: 'sci-3',
+        theme: 'Sciences and technical',
+        num: 3,
+        correct: 'A',
+        q: {
+          en: 'Which leather does Cuadra describe as very flexible and durable?',
+          es: '¿Qué piel describe Cuadra como muy flexible y resistente?'
+        },
+        options: {
+          en: { A: 'Shark', B: 'Deer', C: 'Ovine', D: 'Rabbit fur', E: 'Bovine' },
+          es: { A: 'Tiburón', B: 'Venado', C: 'Ovino', D: 'Piel de conejo', E: 'Vacuno' }
+        },
+        story: {
+          en: 'Cuadra values shark leather for its unique beauty, flexibility and durability.',
+          es: 'Cuadra valora la piel de tiburón por su belleza singular, flexibilidad y durabilidad.'
+        },
+        photo: {
+          en: 'Photo credit: macro of the leather',
+          es: 'Foto: macro de la piel'
+        }
+      },
+      {
+        id: 'sci-4',
+        theme: 'Sciences and technical',
+        num: 4,
+        correct: 'A',
+        q: {
+          en: 'Which smooth leather with scales in contrasting designs has fascinated designers?',
+          es: '¿Qué piel lisa con escamas en diseños contrastantes ha fascinado a los diseñadores?'
+        },
+        options: {
+          en: { A: 'Python', B: 'Stingray', C: 'Ostrich', D: 'Deer', E: 'Teju lizard' },
+          es: { A: 'Pitón', B: 'Mantarraya', C: 'Avestruz', D: 'Venado', E: 'Lagarto tejú' }
+        },
+        story: {
+          en: 'Smooth leather with scales in contrasting designs, python has become one of the fashion industry’s favorite materials.',
+          es: 'De piel lisa con escamas en diseños contrastantes, la pitón se ha convertido en uno de los materiales predilectos de la moda.'
+        },
+        photo: {
+          en: 'Photo credit: macro of the leather',
+          es: 'Foto: macro de la piel'
+        }
+      },
+      {
+        id: 'sci-5',
+        theme: 'Sciences and technical',
+        num: 5,
+        correct: 'A',
+        q: {
+          en: 'Which leather, including a leg variety, is valued for its unique textures?',
+          es: '¿Qué piel, incluida su variedad de pata, se valora por sus texturas únicas?'
+        },
+        options: {
+          en: { A: 'Ostrich', B: 'Python', C: 'Cayman', D: 'Ovine', E: 'Bovine' },
+          es: { A: 'Avestruz', B: 'Pitón', C: 'Caimán', D: 'Ovino', E: 'Vacuno' }
+        },
+        story: {
+          en: 'Ostrich leather, and ostrich leg leather, are recognized as some of the most exotic in the world.',
+          es: 'La piel de avestruz, y la de pata de avestruz, son reconocidas como algunas de las más exóticas del mundo.'
+        },
+        photo: {
+          en: 'Photo credit: macro of the leather',
+          es: 'Foto: macro de la piel'
+        }
+      },
+      {
+        id: 'sci-6',
+        theme: 'Sciences and technical',
+        num: 6,
+        correct: 'B',
+        q: {
+          en: 'How does Cuadra describe its approach to manufacturing?',
+          es: '¿Cómo describe Cuadra su enfoque de manufactura?'
+        },
+        options: {
+          en: {
+            A: 'Fully automated production',
+            B: 'Keeping traditional techniques while perfecting its processes',
+            C: 'Outsourcing all production',
+            D: 'Copying European methods',
+            E: 'One standard last for every model'
+          },
+          es: {
+            A: 'Producción totalmente automatizada',
+            B: 'Mantener técnicas tradicionales perfeccionando sus procesos',
+            C: 'Subcontratar toda la producción',
+            D: 'Copiar métodos europeos',
+            E: 'Una sola horma estándar para cada modelo'
+          }
+        },
+        story: {
+          en: 'The group says it maintains the most traditional footwear techniques while perfecting its manufacturing processes, keeping a balance with its craft traditions.',
+          es: 'El grupo señala que conserva las técnicas zapateras más tradicionales mientras perfecciona sus procesos de manufactura, manteniendo el equilibrio con su tradición artesanal.'
+        },
+        photo: {
+          en: 'Photo credit: macro of the leather',
+          es: 'Foto: macro de la piel'
+        }
+      }
+    ];
+
+    // UI Localization Dictionary
+    const UI = {
+      en: {
+        heroSubtitle: 'Montpellier Business School · Case Study & Quiz',
+        heroTitle: 'Creators of Culture: Cuadra',
+        heroDesc: 'Explore how a family workshop from León, Guanajuato—rooted in 1936 and founded in 1991—built an exotic-leather craft identity between heritage, lifestyle, and luxury standards.',
+        modeHeading: '1. Select Game Mode',
+        modeAllTitle: 'All 36 Questions',
+        modeAllDesc: 'Complete 6-theme challenge (6 per theme)',
+        modeQuickTitle: 'Quick Round (12)',
+        modeQuickDesc: '2 curated questions from each theme',
+        modeThemeTitle: 'By Theme',
+        modeThemeDesc: 'Focus on 1 theme (6 questions)',
+        selectThemeLabel: 'Choose a Theme',
+        playersHeading: '2. Players',
+        soloBtn: 'Solo Play',
+        duoBtn: '2-Player Pass & Play',
+        p1Placeholder: 'Player 1 name',
+        p2Placeholder: 'Player 2 name',
+        defaultP1: 'Player 1',
+        defaultP2: 'Player 2',
+        timerHeading: '3. Pacing Timer',
+        timerLabel: '25s per question',
+        timerSub: 'Optional classroom countdown',
+        briefHeading: 'Session Brief',
+        summaryModeLabel: 'Mode',
+        summaryCountLabel: 'Questions',
+        summaryPlayersLabel: 'Format',
+        summaryTimerLabel: 'Timer',
+        timerOnVal: '25s / question',
+        timerOffVal: 'Untimed',
+        soloVal: 'Solo',
+        duoVal: '2 Players',
+        startBtn: 'Start Quiz',
+        exitBtn: 'Lobby',
+        questionOf: (curr, total) => `Question ${curr} of ${total}`,
+        turnBadge: (name) => `${name}’s turn`,
+        streakLabel: 'Streak',
+        correctMsg: 'Accurate — Savoir-faire confirmed',
+        incorrectMsg: 'Not quite — Review the house story',
+        timeoutMsg: 'Time’s up — Review the house story',
+        correctPill: (letter) => `Answer: ${letter}`,
+        storyHeading: 'Story & Case Context',
+        nextBtn: 'Next Question',
+        finishBtn: 'View Summary',
+        summaryKicker: 'Session Complete',
+        summaryTitle: 'Results & Cultural Breakdown',
+        playAgainBtn: 'Play Again',
+        changeSettingsBtn: 'Change Settings',
+        scorePts: (pts, correct, total) => `${pts} pts · ${correct}/${total} right`,
+        winnerBadge: 'Top Score',
+        tieBadge: 'Tied',
+        themeBreakdownHeading: 'Accuracy by Theme',
+        missedHeading: 'Missed Questions Review',
+        allCorrectMsg: 'Every single question answered accurately in this session.',
+        yourAnswer: 'Your answer',
+        noAnswer: 'No answer (time expired)',
+        rightAnswer: 'Correct answer',
+        footerText: 'Creators of Culture: Cuadra Quiz · Based on the León, Guanajuato Case Study & 36-Question Bank'
+      },
+      es: {
+        heroSubtitle: 'Montpellier Business School · Caso de Estudio y Quiz',
+        heroTitle: 'Creators of Culture: Cuadra',
+        heroDesc: 'Descubre cómo un oficio familiar en León, Guanajuato —con raíces en 1936 y fundación en 1991— construyó una identidad de pieles exóticas entre tradición, estilo de vida y estándares de lujo.',
+        modeHeading: '1. Elige el Modo de Juego',
+        modeAllTitle: 'Las 36 Preguntas',
+        modeAllDesc: 'Reto completo en 6 temas (6 por tema)',
+        modeQuickTitle: 'Ronda Rápida (12)',
+        modeQuickDesc: '2 preguntas por cada uno de los 6 temas',
+        modeThemeTitle: 'Por Tema',
+        modeThemeDesc: 'Enfócate en 1 tema (6 preguntas)',
+        selectThemeLabel: 'Selecciona un Tema',
+        playersHeading: '2. Jugadores',
+        soloBtn: 'Individual',
+        duoBtn: '2 Jugadores (Turnos)',
+        p1Placeholder: 'Nombre Jugador 1',
+        p2Placeholder: 'Nombre Jugador 2',
+        defaultP1: 'Jugador 1',
+        defaultP2: 'Jugador 2',
+        timerHeading: '3. Temporizador',
+        timerLabel: '25s por pregunta',
+        timerSub: 'Cuenta regresiva opcional para clase',
+        briefHeading: 'Resumen de Sesión',
+        summaryModeLabel: 'Modo',
+        summaryCountLabel: 'Preguntas',
+        summaryPlayersLabel: 'Formato',
+        summaryTimerLabel: 'Temporizador',
+        timerOnVal: '25s / pregunta',
+        timerOffVal: 'Sin límite',
+        soloVal: 'Individual',
+        duoVal: '2 Jugadores',
+        startBtn: 'Comenzar Quiz',
+        exitBtn: 'Inicio',
+        questionOf: (curr, total) => `Pregunta ${curr} de ${total}`,
+        turnBadge: (name) => `Turno de ${name}`,
+        streakLabel: 'Racha',
+        correctMsg: '¡Correcto! — Savoir-faire confirmado',
+        incorrectMsg: 'Casi — Revisa la historia de la casa',
+        timeoutMsg: 'Tiempo agotado — Revisa la historia de la casa',
+        correctPill: (letter) => `Respuesta: ${letter}`,
+        storyHeading: 'Historia y Contexto del Caso',
+        nextBtn: 'Siguiente Pregunta',
+        finishBtn: 'Ver Resultados',
+        summaryKicker: 'Sesión Finalizada',
+        summaryTitle: 'Resultados y Desglose por Tema',
+        playAgainBtn: 'Jugar de Nuevo',
+        changeSettingsBtn: 'Cambiar Ajustes',
+        scorePts: (pts, correct, total) => `${pts} pts · ${correct}/${total} aciertos`,
+        winnerBadge: 'Mayor Puntaje',
+        tieBadge: 'Empate',
+        themeBreakdownHeading: 'Precisión por Tema',
+        missedHeading: 'Revisión de Preguntas Falladas',
+        allCorrectMsg: '¡Respondiste correctamente todas las preguntas de esta sesión!',
+        yourAnswer: 'Tu respuesta',
+        noAnswer: 'Sin respuesta (tiempo agotado)',
+        rightAnswer: 'Respuesta correcta',
+        footerText: 'Creators of Culture: Cuadra Quiz · Basado en el Caso de León, Guanajuato y el Banco de 36 Preguntas'
+      }
+    };
+
+    // Application State
+    const state = {
+      lang: 'en',
+      mode: 'all', // 'all' | 'quick' | 'theme'
+      selectedTheme: 'Chronological',
+      playersMode: 'solo', // 'solo' | 'duo'
+      playerNames: ['Player 1', 'Player 2'],
+      timerEnabled: false,
+      timerSecondsLeft: 25,
+      timerId: null,
+      deck: [],
+      currentIndex: 0,
+      currentPlayerIndex: 0,
+      answered: false,
+      streak: 0,
+      scores: [0, 0],
+      correctCounts: [0, 0],
+      questionCountsPerPlayer: [0, 0],
+      themeStats: {}, // { [themeId]: { right: 0, total: 0 } }
+      missed: [] // { question, chosen, timedOut, playerName }
+    };
+
+    // DOM Element References
+    const els = {
+      setupScreen: document.getElementById('setupScreen'),
+      quizScreen: document.getElementById('quizScreen'),
+      summaryScreen: document.getElementById('summaryScreen'),
+      exitToSetupBtn: document.getElementById('exitToSetupBtn'),
+      homeLogoBtn: document.getElementById('homeLogoBtn'),
+      themeSelectorBox: document.getElementById('themeSelectorBox'),
+      themeChips: document.getElementById('themeChips'),
+      duoNamesBox: document.getElementById('duoNamesBox'),
+      p1NameInput: document.getElementById('p1NameInput'),
+      p2NameInput: document.getElementById('p2NameInput'),
+      timerToggleBtn: document.getElementById('timerToggleBtn'),
+      timerKnob: document.getElementById('timerKnob'),
+      startQuizBtn: document.getElementById('startQuizBtn'),
+      questionCounter: document.getElementById('questionCounter'),
+      activeTurnBadge: document.getElementById('activeTurnBadge'),
+      streakLabel: document.getElementById('streakLabel'),
+      streakValue: document.getElementById('streakValue'),
+      timerBadge: document.getElementById('timerBadge'),
+      timerSeconds: document.getElementById('timerSeconds'),
+      progressBarFill: document.getElementById('progressBarFill'),
+      scoreboardRow: document.getElementById('scoreboardRow'),
+      qThemeBanner: document.getElementById('qThemeBanner'),
+      qNumberTag: document.getElementById('qNumberTag'),
+      questionText: document.getElementById('questionText'),
+      optionsList: document.getElementById('optionsList'),
+      storyPanel: document.getElementById('storyPanel'),
+      feedbackStatus: document.getElementById('feedbackStatus'),
+      correctAnswerPill: document.getElementById('correctAnswerPill'),
+      storyHeading: document.getElementById('storyHeading'),
+      storyText: document.getElementById('storyText'),
+      storyCaption: document.getElementById('storyCaption'),
+      nextQuestionBtn: document.getElementById('nextQuestionBtn'),
+      finalScoresGrid: document.getElementById('finalScoresGrid'),
+      themeBreakdownList: document.getElementById('themeBreakdownList'),
+      missedHeading: document.getElementById('missedHeading'),
+      missedCountBadge: document.getElementById('missedCountBadge'),
+      missedList: document.getElementById('missedList'),
+      playAgainBtn: document.getElementById('playAgainBtn'),
+      changeSettingsBtn: document.getElementById('changeSettingsBtn'),
+      footerText: document.getElementById('footerText')
+    };
+
+    // Helper: Shuffle array without mutating original
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Build question deck according to selected game mode
+    function buildDeck() {
+      if (state.mode === 'all') {
+        // Keep thematic flow or shuffle within themes while covering all 36
+        let ordered = [];
+        THEMES.forEach(t => {
+          const items = QUESTIONS.filter(q => q.theme === t.id).sort((a, b) => a.num - b.num);
+          ordered = ordered.concat(items);
+        });
+        return ordered;
+      }
+      if (state.mode === 'quick') {
+        // 2 questions from each of the 6 themes = 12 questions
+        let quick = [];
+        THEMES.forEach(t => {
+          const pool = shuffleArray(QUESTIONS.filter(q => q.theme === t.id));
+          quick = quick.concat(pool.slice(0, 2));
+        });
+        return shuffleArray(quick);
+      }
+      // 'theme' mode: all 6 questions for selected theme
+      return QUESTIONS.filter(q => q.theme === state.selectedTheme).sort((a, b) => a.num - b.num);
+    }
+
+    // Apply language strings across Lobby, Quiz, and Summary
+    function applyLocalization() {
+      const t = UI[state.lang];
+      document.documentElement.lang = state.lang;
+
+      // Language toggle pill styling
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = `lang-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+          active ? 'bg-espresso text-ivory' : 'text-umber hover:text-espresso'
+        }`;
+      });
+
+      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroDesc').textContent = t.heroDesc;
+      document.getElementById('modeHeading').textContent = t.modeHeading;
+      document.getElementById('modeAllTitle').textContent = t.modeAllTitle;
+      document.getElementById('modeAllDesc').textContent = t.modeAllDesc;
+      document.getElementById('modeQuickTitle').textContent = t.modeQuickTitle;
+      document.getElementById('modeQuickDesc').textContent = t.modeQuickDesc;
+      document.getElementById('modeThemeTitle').textContent = t.modeThemeTitle;
+      document.getElementById('modeThemeDesc').textContent = t.modeThemeDesc;
+      document.getElementById('selectThemeLabel').textContent = t.selectThemeLabel;
+
+      document.getElementById('playersHeading').textContent = t.playersHeading;
+      document.querySelector('[data-players="solo"]').textContent = t.soloBtn;
+      document.querySelector('[data-players="duo"]').textContent = t.duoBtn;
+      els.p1NameInput.placeholder = t.p1Placeholder;
+      els.p2NameInput.placeholder = t.p2Placeholder;
+
+      document.getElementById('timerHeading').textContent = t.timerHeading;
+      document.getElementById('timerLabel').textContent = t.timerLabel;
+      document.getElementById('timerSub').textContent = t.timerSub;
+
+      document.getElementById('briefHeading').textContent = t.briefHeading;
+      document.getElementById('summaryModeLabel').textContent = t.summaryModeLabel;
+      document.getElementById('summaryCountLabel').textContent = t.summaryCountLabel;
+      document.getElementById('summaryPlayersLabel').textContent = t.summaryPlayersLabel;
+      document.getElementById('summaryTimerLabel').textContent = t.summaryTimerLabel;
+
+      els.startQuizBtn.textContent = t.startBtn;
+      els.exitToSetupBtn.textContent = t.exitBtn;
+      els.streakLabel.textContent = t.streakLabel;
+      els.storyHeading.textContent = t.storyHeading;
+
+      document.getElementById('summaryKicker').textContent = t.summaryKicker;
+      document.getElementById('summaryTitle').textContent = t.summaryTitle;
+      els.playAgainBtn.textContent = t.playAgainBtn;
+      els.changeSettingsBtn.textContent = t.changeSettingsBtn;
+      document.getElementById('themeBreakdownHeading').textContent = t.themeBreakdownHeading;
+      els.missedHeading.textContent = t.missedHeading;
+      els.footerText.textContent = t.footerText;
+
+      renderThemeChips();
+      updateSetupSummary();
+
+      // If currently in quiz or summary, re-render current view in chosen language
+      if (!els.quizScreen.classList.contains('hidden')) {
+        renderQuestion(true);
+        renderScoreboard();
+      } else if (!els.summaryScreen.classList.contains('hidden')) {
+        renderSummary();
+      }
+    }
+
+    // Render theme selection chips in lobby
+    function renderThemeChips() {
+      els.themeChips.innerHTML = '';
+      THEMES.forEach(theme => {
+        const selected = state.selectedTheme === theme.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition-all ${
+          selected
+            ? 'border-terracotta bg-terracotta/10 text-espresso ring-1 ring-terracotta'
+            : 'border-borderWarm bg-cream/60 text-umber hover:text-espresso hover:border-espresso/40'
+        }`;
+        btn.textContent = theme[state.lang];
+        btn.addEventListener('click', () => {
+          state.selectedTheme = theme.id;
+          renderThemeChips();
+          updateSetupSummary();
+        });
+        els.themeChips.appendChild(btn);
+      });
+    }
+
+    // Update setup controls visual states and session brief card
+    function updateSetupSummary() {
+      const t = UI[state.lang];
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = `mode-btn p-4 rounded-xl border text-left transition-all ${
+          active
+            ? 'border-terracotta bg-terracotta/10 ring-1 ring-terracotta'
+            : 'border-borderWarm bg-cream/60 hover:border-espresso/40'
+        }`;
+      });
+
+      els.themeSelectorBox.classList.toggle('hidden', state.mode !== 'theme');
+
+      document.querySelectorAll('.player-mode-btn').forEach(btn => {
+        const active = btn.dataset.players === state.playersMode;
+        btn.className = `player-mode-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all ${
+          active
+            ? 'border-espresso bg-espresso text-ivory'
+            : 'border-borderWarm bg-cream/60 text-umber hover:text-espresso'
+        }`;
+      });
+
+      els.duoNamesBox.classList.toggle('hidden', state.playersMode !== 'duo');
+
+      // Timer switch visual
+      els.timerToggleBtn.setAttribute('aria-checked', String(state.timerEnabled));
+      els.timerToggleBtn.className = `w-12 h-7 rounded-full transition-colors p-1 ${
+        state.timerEnabled ? 'bg-sage' : 'bg-borderWarm'
+      }`;
+      els.timerKnob.className = `block w-5 h-5 rounded-full bg-ivory shadow transition-transform ${
+        state.timerEnabled ? 'translate-x-5' : 'translate-x-0'
+      }`;
+
+      // Brief values
+      const activeThemeObj = THEMES.find(th => th.id === state.selectedTheme);
+      let modeLabelText = t.modeAllTitle;
+      let countVal = '36';
+      if (state.mode === 'quick') {
+        modeLabelText = t.modeQuickTitle;
+        countVal = '12';
+      } else if (state.mode === 'theme') {
+        modeLabelText = activeThemeObj ? activeThemeObj[state.lang] : state.selectedTheme;
+        countVal = '6';
+      }
+
+      document.getElementById('summaryModeVal').textContent = modeLabelText;
+      document.getElementById('summaryCountVal').textContent = countVal;
+      document.getElementById('summaryPlayersVal').textContent = state.playersMode === 'solo' ? t.soloVal : t.duoVal;
+      document.getElementById('summaryTimerVal').textContent = state.timerEnabled ? t.timerOnVal : t.timerOffVal;
+    }
+
+    // Start a new quiz session
+    function startSession() {
+      clearTimer();
+      const t = UI[state.lang];
+      const p1 = els.p1NameInput.value.trim() || t.defaultP1;
+      const p2 = els.p2NameInput.value.trim() || t.defaultP2;
+      state.playerNames = [p1, p2];
+
+      state.deck = buildDeck();
+      state.currentIndex = 0;
+      state.currentPlayerIndex = 0;
+      state.answered = false;
+      state.streak = 0;
+      state.scores = [0, 0];
+      state.correctCounts = [0, 0];
+      state.questionCountsPerPlayer = [0, 0];
+      state.missed = [];
+
+      // Initialize theme accuracy stats
+      state.themeStats = {};
+      THEMES.forEach(th => {
+        state.themeStats[th.id] = { right: 0, total: 0 };
+      });
+
+      els.setupScreen.classList.add('hidden');
+      els.summaryScreen.classList.add('hidden');
+      els.quizScreen.classList.remove('hidden');
+      els.exitToSetupBtn.classList.remove('hidden');
+
+      renderScoreboard();
+      renderQuestion(false);
+    }
+
+    // Timer helpers
+    function clearTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      clearTimer();
+      if (!state.timerEnabled) {
+        els.timerBadge.classList.add('hidden');
+        els.timerBadge.classList.remove('flex');
+        return;
+      }
+      state.timerSecondsLeft = 25;
+      els.timerSeconds.textContent = `${state.timerSecondsLeft}s`;
+      els.timerBadge.classList.remove('hidden');
+      els.timerBadge.classList.add('flex');
+
+      state.timerId = setInterval(() => {
+        if (state.answered) {
+          clearTimer();
+          return;
+        }
+        state.timerSecondsLeft -= 1;
+        els.timerSeconds.textContent = `${Math.max(0, state.timerSecondsLeft)}s`;
+        if (state.timerSecondsLeft <= 0) {
+          clearTimer();
+          handleOptionSelect(null, true);
+        }
+      }, 1000);
+    }
+
+    // Render current question & options
+    function renderQuestion(preserveAnsweredState) {
+      const t = UI[state.lang];
+      const q = state.deck[state.currentIndex];
+      const themeObj = THEMES.find(th => th.id === q.theme) || THEMES[0];
+
+      els.questionCounter.textContent = t.questionOf(state.currentIndex + 1, state.deck.length);
+      const pct = Math.round(((state.currentIndex + (state.answered ? 1 : 0)) / state.deck.length) * 100);
+      els.progressBarFill.style.width = `${pct}%`;
+
+      if (state.playersMode === 'duo') {
+        els.activeTurnBadge.classList.remove('hidden');
+        els.activeTurnBadge.textContent = t.turnBadge(state.playerNames[state.currentPlayerIndex]);
+      } else {
+        els.activeTurnBadge.classList.add('hidden');
+      }
+
+      els.streakValue.textContent = String(state.streak);
+
+      els.qThemeBanner.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide border ${themeObj.badgeClass}`;
+      els.qThemeBanner.textContent = themeObj[state.lang];
+      els.qNumberTag.textContent = `#${q.num}`;
+
+      els.questionText.textContent = q.q[state.lang];
+
+      const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+      const optionMap = q.options[state.lang];
+      els.optionsList.innerHTML = '';
+
+      optionLetters.forEach(letter => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.letter = letter;
+        btn.disabled = state.answered;
+        btn.className = 'option-card w-full flex items-center gap-3.5 p-4 rounded-xl border border-borderWarm bg-cream/60 text-left';
+
+        const badge = document.createElement('span');
+        badge.className = 'w-7 h-7 rounded-lg border border-borderWarm bg-ivory flex items-center justify-center text-xs font-semibold text-espresso shrink-0';
+        badge.textContent = letter;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'text-sm sm:text-base text-espresso leading-snug';
+        textSpan.textContent = optionMap[letter];
+
+        btn.appendChild(badge);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener('click', () => {
+          if (!state.answered) {
+            handleOptionSelect(letter, false);
+          }
+        });
+
+        els.optionsList.appendChild(btn);
+      });
+
+      const isLast = state.currentIndex === state.deck.length - 1;
+      els.nextQuestionBtn.textContent = isLast ? t.finishBtn : t.nextBtn;
+
+      if (!preserveAnsweredState) {
+        els.storyPanel.classList.add('hidden');
+        els.nextQuestionBtn.disabled = true;
+        startQuestionTimer();
+      } else if (state.answered) {
+        // Re-apply feedback colors in new language
+        restyleOptionsAfterAnswer(state.lastChosenLetter, state.lastWasCorrect, state.lastTimedOut);
+        showStoryPanel(state.lastWasCorrect, state.lastTimedOut, q);
+        els.nextQuestionBtn.disabled = false;
+      }
+    }
+
+    // Restyle option buttons once answered
+    function restyleOptionsAfterAnswer(chosenLetter, isCorrect, timedOut) {
+      const q = state.deck[state.currentIndex];
+      els.optionsList.querySelectorAll('button.option-card').forEach(btn => {
+        const letter = btn.dataset.letter;
+        btn.disabled = true;
+        btn.classList.remove('hover:border-terracotta', 'hover:bg-ivory');
+
+        if (letter === q.correct) {
+          btn.className = 'option-card w-full flex items-center gap-3.5 p-4 rounded-xl border-2 border-sage bg-sageLight text-left';
+        } else if (!isCorrect && !timedOut && letter === chosenLetter) {
+          btn.className = 'option-card w-full flex items-center gap-3.5 p-4 rounded-xl border-2 border-terracotta bg-terracotta/10 text-left';
+        } else {
+          btn.className = 'option-card w-full flex items-center gap-3.5 p-4 rounded-xl border border-borderWarm/60 bg-cream/40 text-left opacity-65';
+        }
+      });
+    }
+
+    // Show story panel with feedback
+    function showStoryPanel(isCorrect, timedOut, q) {
+      const t = UI[state.lang];
+      els.storyPanel.classList.remove('hidden');
+
+      if (isCorrect) {
+        els.feedbackStatus.className = 'text-sm font-semibold text-sage';
+        els.feedbackStatus.textContent = t.correctMsg;
+      } else if (timedOut) {
+        els.feedbackStatus.className = 'text-sm font-semibold text-terracotta';
+        els.feedbackStatus.textContent = t.timeoutMsg;
+      } else {
+        els.feedbackStatus.className = 'text-sm font-semibold text-terracotta';
+        els.feedbackStatus.textContent = t.incorrectMsg;
+      }
+
+      els.correctAnswerPill.textContent = t.correctPill(q.correct);
+      els.storyText.textContent = q.story[state.lang];
+      els.storyCaption.textContent = q.photo[state.lang];
+    }
+
+    // Handle user selecting an option (or timer expiring)
+    function handleOptionSelect(chosenLetter, timedOut) {
+      if (state.answered) return;
+      clearTimer();
+      state.answered = true;
+      state.lastChosenLetter = chosenLetter;
+      state.lastTimedOut = timedOut;
+
+      const q = state.deck[state.currentIndex];
+      const isCorrect = !timedOut && chosenLetter === q.correct;
+      state.lastWasCorrect = isCorrect;
+
+      // Track theme accuracy
+      state.themeStats[q.theme].total += 1;
+      if (isCorrect) {
+        state.themeStats[q.theme].right += 1;
+      }
+
+      // Track player score & streak
+      const pIdx = state.playersMode === 'duo' ? state.currentPlayerIndex : 0;
+      state.questionCountsPerPlayer[pIdx] += 1;
+
+      if (isCorrect) {
+        state.streak += 1;
+        const bonus = state.timerEnabled ? Math.max(0, state.timerSecondsLeft) : 0;
+        state.scores[pIdx] += 100 + bonus;
+        state.correctCounts[pIdx] += 1;
+      } else {
+        state.streak = 0;
+        state.missed.push({
+          question: q,
+          chosen: chosenLetter,
+          timedOut: timedOut,
+          playerName: state.playersMode === 'duo' ? state.playerNames[pIdx] : null
+        });
+      }
+
+      els.streakValue.textContent = String(state.streak);
+      const pct = Math.round(((state.currentIndex + 1) / state.deck.length) * 100);
+      els.progressBarFill.style.width = `${pct}%`;
+
+      restyleOptionsAfterAnswer(chosenLetter, isCorrect, timedOut);
+      showStoryPanel(isCorrect, timedOut, q);
+      renderScoreboard();
+      els.nextQuestionBtn.disabled = false;
+    }
+
+    // Render live scoreboard pills
+    function renderScoreboard() {
+      const t = UI[state.lang];
+      els.scoreboardRow.innerHTML = '';
+
+      const count = state.playersMode === 'duo' ? 2 : 1;
+      for (let i = 0; i < count; i++) {
+        const isCurrent = state.playersMode === 'duo' && i === state.currentPlayerIndex && !state.answered;
+        const pill = document.createElement('div');
+        pill.className = `px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm flex items-center gap-2 ${
+          isCurrent
+            ? 'border-terracotta bg-terracotta/10 text-espresso font-semibold'
+            : 'border-borderWarm bg-cream text-espresso'
+        }`;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'font-medium';
+        nameSpan.textContent = state.playerNames[i];
+
+        const scoreSpan = document.createElement('span');
+        scoreSpan.className = 'font-semibold text-terracotta';
+        scoreSpan.textContent = `${state.scores[i]} pts`;
+
+        const accSpan = document.createElement('span');
+        accSpan.className = 'text-xs text-umber';
+        accSpan.textContent = `(${state.correctCounts[i]}/${state.questionCountsPerPlayer[i]})`;
+
+        pill.appendChild(nameSpan);
+        pill.appendChild(scoreSpan);
+        pill.appendChild(accSpan);
+        els.scoreboardRow.appendChild(pill);
+      }
+    }
+
+    // Advance to next question or show final summary
+    function handleNext() {
+      if (!state.answered) return;
+      if (state.currentIndex + 1 < state.deck.length) {
+        state.currentIndex += 1;
+        if (state.playersMode === 'duo') {
+          state.currentPlayerIndex = state.currentPlayerIndex === 0 ? 1 : 0;
+        }
+        state.answered = false;
+        renderQuestion(false);
+        renderScoreboard();
+      } else {
+        showSummaryScreen();
+      }
+    }
+
+    // Transition to Summary Screen
+    function showSummaryScreen() {
+      clearTimer();
+      els.quizScreen.classList.add('hidden');
+      els.summaryScreen.classList.remove('hidden');
+      renderSummary();
+    }
+
+    // Render final scores, theme accuracy breakdown, and missed questions
+    function renderSummary() {
+      const t = UI[state.lang];
+      els.finalScoresGrid.innerHTML = '';
+
+      const count = state.playersMode === 'duo' ? 2 : 1;
+      const topScore = Math.max(...state.scores.slice(0, count));
+      const isTie = count === 2 && state.scores[0] === state.scores[1];
+
+      for (let i = 0; i < count; i++) {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-borderWarm bg-cream space-y-1.5';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-2';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'font-semibold text-sm text-espresso';
+        nameEl.textContent = state.playerNames[i];
+
+        topRow.appendChild(nameEl);
+
+        if (count === 2) {
+          const badge = document.createElement('span');
+          if (isTie) {
+            badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-ochre/20 text-espresso font-medium';
+            badge.textContent = t.tieBadge;
+          } else if (state.scores[i] === topScore) {
+            badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-sageLight text-sage font-semibold';
+            badge.textContent = t.winnerBadge;
+          }
+          if (badge.textContent) topRow.appendChild(badge);
+        }
+
+        const ptsEl = document.createElement('div');
+        ptsEl.className = 'font-editorial text-3xl font-semibold text-terracotta';
+        ptsEl.textContent = `${state.scores[i]} pts`;
+
+        const subEl = document.createElement('div');
+        subEl.className = 'text-xs text-umber';
+        subEl.textContent = `${state.correctCounts[i]} / ${state.questionCountsPerPlayer[i]} ${state.lang === 'en' ? 'correct' : 'aciertos'}`;
+
+        card.appendChild(topRow);
+        card.appendChild(ptsEl);
+        card.appendChild(subEl);
+        els.finalScoresGrid.appendChild(card);
+      }
+
+      // Theme Accuracy Breakdown
+      els.themeBreakdownList.innerHTML = '';
+      THEMES.forEach(th => {
+        const st = state.themeStats[th.id];
+        if (!st || st.total === 0) return;
+
+        const pct = Math.round((st.right / st.total) * 100);
+        const box = document.createElement('div');
+        box.className = 'p-4 rounded-xl border border-borderWarm bg-cream/70 space-y-2';
+
+        const head = document.createElement('div');
+        head.className = 'flex items-center justify-between text-xs sm:text-sm';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'font-medium text-espresso';
+        titleSpan.textContent = th[state.lang];
+
+        const statSpan = document.createElement('span');
+        statSpan.className = 'font-semibold text-umber';
+        statSpan.textContent = `${st.right}/${st.total} (${pct}%)`;
+
+        const track = document.createElement('div');
+        track.className = 'w-full h-2 rounded-full bg-sand overflow-hidden';
+
+        const fill = document.createElement('div');
+        fill.className = `h-full ${th.barClass} transition-all duration-300`;
+        fill.style.width = `${pct}%`;
+
+        track.appendChild(fill);
+        head.appendChild(titleSpan);
+        head.appendChild(statSpan);
+        box.appendChild(head);
+        box.appendChild(track);
+        els.themeBreakdownList.appendChild(box);
+      });
+
+      // Missed Questions Review
+      els.missedList.innerHTML = '';
+      els.missedCountBadge.textContent = `${state.missed.length}`;
+
+      if (state.missed.length === 0) {
+        const emptyEl = document.createElement('p');
+        emptyEl.className = 'text-sm text-sage font-medium py-2';
+        emptyEl.textContent = t.allCorrectMsg;
+        els.missedList.appendChild(emptyEl);
+      } else {
+        state.missed.forEach(item => {
+          const q = item.question;
+          const opts = q.options[state.lang];
+          const card = document.createElement('div');
+          card.className = 'p-4 sm:p-5 rounded-xl border border-borderWarm bg-cream/60 space-y-2.5';
+
+          const meta = document.createElement('div');
+          meta.className = 'flex flex-wrap items-center justify-between gap-2 text-xs text-umber';
+          const thObj = THEMES.find(th => th.id === q.theme);
+          meta.textContent = `${thObj ? thObj[state.lang] : q.theme} · #${q.num}${item.playerName ? ` · ${item.playerName}` : ''}`;
+
+          const qTitle = document.createElement('div');
+          qTitle.className = 'font-medium text-sm sm:text-base text-espresso';
+          qTitle.textContent = q.q[state.lang];
+
+          const ansRow = document.createElement('div');
+          ansRow.className = 'flex flex-wrap gap-x-6 gap-y-1 text-xs sm:text-sm';
+
+          const yours = document.createElement('span');
+          yours.className = 'text-terracotta';
+          yours.textContent = item.timedOut
+            ? `${t.yourAnswer}: ${t.noAnswer}`
+            : `${t.yourAnswer}: ${item.chosen}. ${opts[item.chosen]}`;
+
+          const right = document.createElement('span');
+          right.className = 'text-sage font-medium';
+          right.textContent = `${t.rightAnswer}: ${q.correct}. ${opts[q.correct]}`;
+
+          ansRow.appendChild(yours);
+          ansRow.appendChild(right);
+
+          const expl = document.createElement('p');
+          expl.className = 'text-xs sm:text-sm text-umber leading-relaxed pt-1 border-t border-borderWarm/60';
+          expl.textContent = q.story[state.lang];
+
+          card.appendChild(meta);
+          card.appendChild(qTitle);
+          card.appendChild(ansRow);
+          card.appendChild(expl);
+          els.missedList.appendChild(card);
+        });
+      }
+    }
+
+    // Return to Setup Lobby
+    function goToSetup() {
+      clearTimer();
+      els.quizScreen.classList.add('hidden');
+      els.summaryScreen.classList.add('hidden');
+      els.setupScreen.classList.remove('hidden');
+      els.exitToSetupBtn.classList.add('hidden');
+      updateSetupSummary();
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        applyLocalization();
+      });
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        updateSetupSummary();
+      });
+    });
+
+    document.querySelectorAll('.player-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.playersMode = btn.dataset.players;
+        updateSetupSummary();
+      });
+    });
+
+    els.timerToggleBtn.addEventListener('click', () => {
+      state.timerEnabled = !state.timerEnabled;
+      updateSetupSummary();
+    });
+
+    els.startQuizBtn.addEventListener('click', startSession);
+    els.nextQuestionBtn.addEventListener('click', handleNext);
+    els.playAgainBtn.addEventListener('click', startSession);
+    els.changeSettingsBtn.addEventListener('click', goToSetup);
+    els.exitToSetupBtn.addEventListener('click', goToSetup);
+    els.homeLogoBtn.addEventListener('click', goToSetup);
+
+    // Initialize defaults and render
+    els.p1NameInput.value = UI.en.defaultP1;
+    els.p2NameInput.value = UI.en.defaultP2;
+    applyLocalization();
+  </script>
+</body>
+</html>
