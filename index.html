@@ -73,11 +73,11 @@
         </div>
         <div class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-espresso group-hover:text-terracotta transition-colors">
           Creators of Culture: Cuadra Quiz
-        </div>
-      </button>
-
-      <!-- Right Controls: Language Switcher & Reset/Lobby -->
+      <!-- Right Controls: Answer Key Modal Trigger, Language Switcher & Lobby -->
       <div class="flex items-center gap-2 sm:gap-3">
+        <button id="openAnswerKeyBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-borderWarm bg-cream text-espresso hover:border-terracotta hover:text-terracotta transition-colors">
+          <!-- Text populated dynamically -->
+        </button>
         <div id="langToggleGroup" class="inline-flex rounded-full border border-borderWarm bg-cream p-0.5" role="group" aria-label="Language selector">
           <button type="button" data-lang="en" class="lang-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors">
             EN
@@ -107,63 +107,40 @@
         </div>
       </div>
 
-      <!-- Configuration Grid -->
+      <!-- Configuration Grid (Strictly Single-Player, 1 Question Per Theme = 6 Per Round) -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        <!-- 1. Game Mode & Theme Filter -->
+        <!-- 1. Round Format & Pacing Timer -->
         <div class="lg:col-span-2 bg-ivory border border-borderWarm rounded-2xl p-6 sm:p-7 space-y-6">
           <div>
-            <h2 id="modeHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-3"></h2>
+            <h2 id="formatHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-3"></h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-mode="all" class="mode-btn p-4 rounded-xl border text-left transition-all">
-                <div class="font-semibold text-sm text-espresso mb-1" id="modeAllTitle"></div>
-                <div class="text-xs text-umber" id="modeAllDesc"></div>
-              </button>
-              <button type="button" data-mode="quick" class="mode-btn p-4 rounded-xl border text-left transition-all">
-                <div class="font-semibold text-sm text-espresso mb-1" id="modeQuickTitle"></div>
-                <div class="text-xs text-umber" id="modeQuickDesc"></div>
-              </button>
-              <button type="button" data-mode="theme" class="mode-btn p-4 rounded-xl border text-left transition-all">
-                <div class="font-semibold text-sm text-espresso mb-1" id="modeThemeTitle"></div>
-                <div class="text-xs text-umber" id="modeThemeDesc"></div>
-              </button>
+              <div class="p-4 rounded-xl border border-terracotta bg-terracotta/10 ring-1 ring-terracotta">
+                <div class="font-semibold text-sm text-espresso mb-1" id="roundFormatTitle"></div>
+                <div class="text-xs text-umber" id="roundFormatDesc"></div>
+              </div>
+              <div class="p-4 rounded-xl border border-borderWarm bg-cream/60">
+                <div class="font-semibold text-sm text-espresso mb-1" id="playerFormatTitle"></div>
+                <div class="text-xs text-umber" id="playerFormatDesc"></div>
+              </div>
+              <div class="p-4 rounded-xl border border-borderWarm bg-cream/60">
+                <div class="font-semibold text-sm text-espresso mb-1" id="poolStatusTitle"></div>
+                <div class="text-xs text-umber" id="poolStatusDesc"></div>
+              </div>
             </div>
           </div>
 
-          <!-- Theme Selector (Shown when 'By Theme' is selected) -->
-          <div id="themeSelectorBox" class="hidden pt-2 border-t border-borderWarm/70">
-            <label id="selectThemeLabel" class="block text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-3"></label>
-            <div id="themeChips" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
-          </div>
-
-          <!-- Players & Timer Options -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-borderWarm/70">
-            <!-- Players Mode -->
-            <div>
-              <h3 id="playersHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-2.5"></h3>
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" data-players="solo" class="player-mode-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all"></button>
-                <button type="button" data-players="duo" class="player-mode-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all"></button>
+          <!-- Timer Toggle -->
+          <div class="pt-2 border-t border-borderWarm/70 max-w-md">
+            <h3 id="timerHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-2.5"></h3>
+            <div class="flex items-center justify-between p-3.5 rounded-xl border border-borderWarm bg-cream/60">
+              <div>
+                <div id="timerLabel" class="text-sm font-medium text-espresso"></div>
+                <div id="timerSub" class="text-xs text-umber"></div>
               </div>
-              <!-- Custom Player Names for 2-Player Pass-and-Play -->
-              <div id="duoNamesBox" class="hidden mt-3 space-y-2">
-                <input id="p1NameInput" type="text" class="w-full px-3.5 py-2 rounded-lg border border-borderWarm bg-cream text-sm text-espresso focus:outline-none focus:border-terracotta" />
-                <input id="p2NameInput" type="text" class="w-full px-3.5 py-2 rounded-lg border border-borderWarm bg-cream text-sm text-espresso focus:outline-none focus:border-terracotta" />
-              </div>
-            </div>
-
-            <!-- Timer Toggle -->
-            <div>
-              <h3 id="timerHeading" class="text-xs uppercase tracking-[0.16em] text-umber font-semibold mb-2.5"></h3>
-              <div class="flex items-center justify-between p-3.5 rounded-xl border border-borderWarm bg-cream/60">
-                <div>
-                  <div id="timerLabel" class="text-sm font-medium text-espresso"></div>
-                  <div id="timerSub" class="text-xs text-umber"></div>
-                </div>
-                <button id="timerToggleBtn" type="button" role="switch" aria-checked="false" class="w-12 h-7 rounded-full transition-colors p-1 bg-borderWarm">
-                  <span id="timerKnob" class="block w-5 h-5 rounded-full bg-ivory shadow transition-transform translate-x-0"></span>
-                </button>
-              </div>
+              <button id="timerToggleBtn" type="button" role="switch" aria-checked="false" class="w-12 h-7 rounded-full transition-colors p-1 bg-borderWarm">
+                <span id="timerKnob" class="block w-5 h-5 rounded-full bg-ivory shadow transition-transform translate-x-0"></span>
+              </button>
             </div>
           </div>
         </div>
@@ -195,6 +172,40 @@
           <button id="startQuizBtn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-terracotta hover:bg-terracottaDark text-ivory font-medium text-sm sm:text-base tracking-wide transition-colors shadow-sm">
             <!-- Populated dynamically -->
           </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE QUIZ SCREEN ==================== -->
+    <section id="quizScreen" class="hidden fade-in space-y-6">
+      <!-- Top Status & Scoreboard Bar -->
+      <div class="bg-ivory border border-borderWarm rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Progress Counter -->
+          <div class="flex items-center gap-3">
+            <span id="questionCounter" class="text-xs sm:text-sm font-semibold text-espresso"></span>
+          </div>
+
+          <!-- Score, Streak & Timer -->
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-umber">
+              <span id="scoreLabel"></span>
+              <span id="scoreValue" class="px-2.5 py-0.5 rounded-md bg-terracotta/12 text-terracotta font-semibold">0 pts</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-umber">
+              <span id="streakLabel"></span>
+              <span id="streakValue" class="px-2 py-0.5 rounded-md bg-sand text-espresso font-semibold">0</span>
+            </div>
+            <div id="timerBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-cream border border-borderWarm text-espresso">
+              <span>⏱</span>
+              <span id="timerSeconds">25s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-sand overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-terracotta transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
     </section>
@@ -277,13 +288,13 @@
             <h2 id="summaryTitle" class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso"></h2>
           </div>
           <div class="flex gap-3">
-            <button id="playAgainBtn" type="button" class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-ivory text-sm font-medium transition-colors"></button>
+            <button id="playNextRoundBtn" type="button" class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-ivory text-sm font-medium transition-colors"></button>
             <button id="changeSettingsBtn" type="button" class="px-5 py-2.5 rounded-xl border border-borderWarm bg-cream hover:border-espresso text-espresso text-sm font-medium transition-colors"></button>
           </div>
         </div>
 
         <!-- Final Scoreboard Cards -->
-        <div id="finalScoresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="finalScoresGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
         <!-- Accuracy Breakdown by Theme -->
         <div class="space-y-3 pt-2">
@@ -303,6 +314,22 @@
     </section>
 
   </main>
+
+  <!-- ==================== FULL 36-QUESTION ANSWER KEY & REFERENCE MODAL ==================== -->
+  <div id="answerKeyModal" class="hidden fixed inset-0 z-50 bg-espresso/55 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-ivory border border-borderWarm rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-xl overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-borderWarm flex items-center justify-between gap-4 bg-cream/70">
+        <div>
+          <p id="modalKicker" class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold"></p>
+          <h2 id="modalTitle" class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso"></h2>
+        </div>
+        <button id="closeAnswerKeyBtn" type="button" class="px-3.5 py-1.5 rounded-xl border border-borderWarm bg-ivory hover:border-espresso text-xs sm:text-sm font-medium text-espresso transition-colors">
+          <!-- Populated dynamically -->
+        </button>
+      </div>
+      <div id="answerKeyBody" class="p-6 overflow-y-auto space-y-6"></div>
+    </div>
+  </div>
 
   <!-- Subtle Footer -->
   <footer class="w-full border-t border-borderWarm bg-ivory/70 py-4 px-4 sm:px-6 text-center text-xs text-umber">
@@ -547,16 +574,94 @@
         num: 3,
         correct: 'D',
         q: {
-          en: 'Who opened the family’s first shop in León?',
-          es: '¿Quién abrió la primera tienda de la familia en León?'
+          en: 'Who imported exotic skins for the boot makers of León in the early 1980s?',
+          es: '¿Quién importaba pieles exóticas para los boteros de León a principios de los años 80?'
         },
         options: {
-          en: { A: 'Francisco Cuadra', B: 'Fernando Cuadra', C: 'Héctor Cuadra', D: 'Agustín Cuadra Suárez', E: 'Ignacio Cuadra' },
-          es: { A: 'Francisco Cuadra', B: 'Fernando Cuadra', C: 'Héctor Cuadra', D: 'Agustín Cuadra Suárez', E: 'Ignacio Cuadra' }
+          en: { A: 'Francisco Cuadra', B: 'Héctor Cuadra', C: 'Fernando Cuadra', D: 'Jorge Cuadra', E: 'Agustín Cuadra Suárez' },
+          es: { A: 'Francisco Cuadra', B: 'Héctor Cuadra', C: 'Fernando Cuadra', D: 'Jorge Cuadra', E: 'Agustín Cuadra Suárez' }
         },
         story: {
-          en: 'A lover of wildlife, Don Agustín Cuadra Suárez passed on to his children the admiration for exotic skins that would later define the brand.',
-          es: 'Apasionado de la vida silvestre, Don Agustín Cuadra Suárez transmitió a sus hijos la admiración por las pieles exóticas que más tarde definiría la marca.'
+          en: 'Jorge Cuadra imported exotic skins for the boot makers of León in the early 1980s, giving the family the raw material that would later define the brand.',
+          es: 'Jorge Cuadra importaba pieles exóticas para los boteros de León a principios de los años 80, dando a la familia la materia prima que más tarde definiría la marca.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+      {
+        id: 'myth-4',
+        theme: 'Myth & Legend',
+        num: 4,
+        correct: 'C',
+        q: {
+          en: 'How many siblings grew up around the family business?',
+          es: '¿Cuántos hermanos crecieron en torno al negocio familiar?'
+        },
+        options: {
+          en: { A: '5', B: '7', C: '9', D: '11', E: '12' },
+          es: { A: '5', B: '7', C: '9', D: '11', E: '12' }
+        },
+        story: {
+          en: 'Nine siblings grew up around the family business; Héctor, Fernando and Francisco Cuadra founded Cuadra on 28 June 1991 after years in the trade.',
+          es: 'Nueve hermanos crecieron en torno al negocio familiar; Héctor, Fernando y Francisco Cuadra fundaron Cuadra el 28 de junio de 1991 tras años en el oficio.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+      {
+        id: 'myth-5',
+        theme: 'Myth & Legend',
+        num: 5,
+        correct: 'B',
+        q: {
+          en: 'What did Héctor and Fernando make from the leftover exotic skins?',
+          es: '¿Qué fabricaron Héctor y Fernando con los sobrantes de pieles exóticas?'
+        },
+        options: {
+          en: { A: 'Saddles', B: 'Belts and wallets', C: 'Hats', D: 'Gloves', E: 'Jackets' },
+          es: { A: 'Monturas', B: 'Cinturones y carteras', C: 'Sombreros', D: 'Guantes', E: 'Chamarras' }
+        },
+        story: {
+          en: 'Héctor and Fernando turned exotic skin leftovers into belts and wallets in a workshop of six people before Francisco launched Pancho Botas in 1985 and the brothers founded Cuadra in 1991.',
+          es: 'Héctor y Fernando transformaron sobrantes de pieles exóticas en cinturones y carteras en un taller de seis personas antes de que Francisco lanzara Pancho Botas en 1985 y los hermanos fundaran Cuadra en 1991.'
+        },
+        photo: {
+          en: 'Photo credit: La Potosina, the family or the Feria de León',
+          es: 'Foto: La Potosina, la familia o la Feria de León'
+        }
+      },
+      {
+        id: 'myth-6',
+        theme: 'Myth & Legend',
+        num: 6,
+        correct: 'B',
+        q: {
+          en: 'Why did the brothers build their own factory in 1991?',
+          es: '¿Por qué los hermanos construyeron su propia fábrica en 1991?'
+        },
+        options: {
+          en: {
+            A: 'A government grant',
+            B: 'The workshops of León were full of export orders',
+            C: 'A new tannery law',
+            D: 'A move to the United States',
+            E: 'An investor’s request'
+          },
+          es: {
+            A: 'Un subsidio gubernamental',
+            B: 'Los talleres de León estaban saturados de pedidos de exportación',
+            C: 'Una nueva ley de curtiduría',
+            D: 'Una mudanza a Estados Unidos',
+            E: 'La petición de un inversionista'
+          }
+        },
+        story: {
+          en: 'In the late 1980s, export demand from France and Germany filled the workshops of León and the brothers could not get their boots made, so Héctor, Fernando and Francisco built their own factory on 28 June 1991.',
+          es: 'A finales de los años 80, la demanda de exportación desde Francia y Alemania saturó los talleres de León y los hermanos no lograban que les fabricaran sus botas, por lo que Héctor, Fernando y Francisco crearon su propia fábrica el 28 de junio de 1991.'
         },
         photo: {
           en: 'Photo credit: La Potosina, the family or the Feria de León',
@@ -971,16 +1076,16 @@
         num: 4,
         correct: 'A',
         q: {
-          en: 'At which fair did Francisco build his 1983 stand?',
-          es: '¿En qué feria instaló Francisco su stand de 1983?'
+          en: 'Which collection did Cuadra announce for Paris Fashion Week in October 2026?',
+          es: '¿Qué colección anunció Cuadra para Paris Fashion Week en octubre de 2026?'
         },
         options: {
-          en: { A: 'Feria de León', B: 'Feria de San Marcos', C: 'Feria del Caballo', D: 'Feria de Tlaxcala', E: 'Feria de Zacatecas' },
-          es: { A: 'Feria de León', B: 'Feria de San Marcos', C: 'Feria del Caballo', D: 'Feria de Tlaxcala', E: 'Feria de Zacatecas' }
+          en: { A: 'Quintaesencia', B: 'Orígenes', C: 'Lifestyle', D: 'Franco', E: 'Potosina' },
+          es: { A: 'Quintaesencia', B: 'Orígenes', C: 'Lifestyle', D: 'Franco', E: 'Potosina' }
         },
         story: {
-          en: 'The Feria de León was the stage where the young seller won his first customers.',
-          es: 'La Feria de León fue el escenario donde el joven comerciante conquistó a sus primeros clientes.'
+          en: 'Announced for 5 October 2026 at La Maison des Métallos—marking Cuadra’s sixth international Fashion Week appearance—Quintaesencia is built on five elements: leather, time, fire, memory and hands.',
+          es: 'Anunciada para el 5 de octubre de 2026 en La Maison des Métallos —sexta participación de Cuadra en una Fashion Week internacional—, Quintaesencia se construye sobre cinco elementos: piel, tiempo, fuego, memoria y manos.'
         },
         photo: {
           en: 'Photo credit: charrería, mariachi or León',
@@ -1206,40 +1311,37 @@
     // UI Localization Dictionary
     const UI = {
       en: {
+        answerKeyBtn: 'Answer Key (36)',
+        closeBtn: 'Close',
+        modalKicker: 'Host & Player Reference · Cuadra_Final_Report.1.docx',
+        modalTitle: 'Complete 36-Question Answer Key',
         heroSubtitle: 'Montpellier Business School · Case Study & Quiz',
         heroTitle: 'Creators of Culture: Cuadra',
-        heroDesc: 'Explore how a family workshop from León, Guanajuato—rooted in 1936 and founded in 1991—built an exotic-leather craft identity between heritage, lifestyle, and luxury standards.',
-        modeHeading: '1. Select Game Mode',
-        modeAllTitle: 'All 36 Questions',
-        modeAllDesc: 'Complete 6-theme challenge (6 per theme)',
-        modeQuickTitle: 'Quick Round (12)',
-        modeQuickDesc: '2 curated questions from each theme',
-        modeThemeTitle: 'By Theme',
-        modeThemeDesc: 'Focus on 1 theme (6 questions)',
-        selectThemeLabel: 'Choose a Theme',
-        playersHeading: '2. Players',
-        soloBtn: 'Solo Play',
-        duoBtn: '2-Player Pass & Play',
-        p1Placeholder: 'Player 1 name',
-        p2Placeholder: 'Player 2 name',
-        defaultP1: 'Player 1',
-        defaultP2: 'Player 2',
-        timerHeading: '3. Pacing Timer',
+        heroDesc: 'Single-player quiz grounded in Cuadra_Final_Report.1.docx—tracing the Cuadra brothers (Héctor, Fernando and Francisco) from León, Guanajuato and Don Agustín’s 1936 La Potosina to exotic-leather savoir-faire and the October 2026 Quintaesencia runway at Paris Fashion Week.',
+        formatHeading: 'Round Structure (Single-Player)',
+        roundFormatTitle: '6 Questions · 1 Per Theme',
+        roundFormatDesc: '1 random question from each of the 6 themes in shuffled order',
+        playerFormatTitle: 'Single-Player Mode',
+        playerFormatDesc: '1 player per round with live score and streak tracking',
+        poolStatusTitle: '36-Question Pool',
+        poolStatusDesc: 'Avoids recently played questions until each theme pool is used',
+        timerHeading: 'Pacing Timer',
         timerLabel: '25s per question',
-        timerSub: 'Optional classroom countdown',
-        briefHeading: 'Session Brief',
-        summaryModeLabel: 'Mode',
-        summaryCountLabel: 'Questions',
-        summaryPlayersLabel: 'Format',
+        timerSub: 'Optional countdown for solo practice or live demo',
+        briefHeading: 'Round Brief',
+        summaryModeLabel: 'Selection',
+        summaryCountLabel: 'Questions / Round',
+        summaryPlayersLabel: 'Players',
         summaryTimerLabel: 'Timer',
+        modeVal: '1 per theme (randomized)',
+        countVal: '6 questions',
+        playersVal: '1 Player (Solo)',
         timerOnVal: '25s / question',
         timerOffVal: 'Untimed',
-        soloVal: 'Solo',
-        duoVal: '2 Players',
-        startBtn: 'Start Quiz',
+        startBtn: 'Start 6-Question Round',
         exitBtn: 'Lobby',
         questionOf: (curr, total) => `Question ${curr} of ${total}`,
-        turnBadge: (name) => `${name}’s turn`,
+        scoreLabel: 'Score',
         streakLabel: 'Streak',
         correctMsg: 'Accurate — Savoir-faire confirmed',
         incorrectMsg: 'Not quite — Review the house story',
@@ -1247,57 +1349,54 @@
         correctPill: (letter) => `Answer: ${letter}`,
         storyHeading: 'Story & Case Context',
         nextBtn: 'Next Question',
-        finishBtn: 'View Summary',
-        summaryKicker: 'Session Complete',
-        summaryTitle: 'Results & Cultural Breakdown',
-        playAgainBtn: 'Play Again',
-        changeSettingsBtn: 'Change Settings',
-        scorePts: (pts, correct, total) => `${pts} pts · ${correct}/${total} right`,
-        winnerBadge: 'Top Score',
-        tieBadge: 'Tied',
-        themeBreakdownHeading: 'Accuracy by Theme',
+        finishBtn: 'View Round Summary',
+        summaryKicker: 'Round Complete',
+        summaryTitle: 'Single-Player Round Summary',
+        playNextRoundBtn: 'Play Next 6-Question Round',
+        changeSettingsBtn: 'Back to Lobby',
+        finalScoreTitle: 'Round Score',
+        finalAccuracyTitle: 'Accuracy',
+        finalStreakTitle: 'Best Streak',
+        themeBreakdownHeading: 'Accuracy by Theme (This Round)',
         missedHeading: 'Missed Questions Review',
-        allCorrectMsg: 'Every single question answered accurately in this session.',
+        allCorrectMsg: 'All 6 questions answered accurately in this round.',
         yourAnswer: 'Your answer',
         noAnswer: 'No answer (time expired)',
         rightAnswer: 'Correct answer',
-        footerText: 'Creators of Culture: Cuadra Quiz · Based on the León, Guanajuato Case Study & 36-Question Bank'
+        footerText: 'Creators of Culture: Cuadra Quiz · Single-Player Edition · Based on Cuadra_Final_Report.1.docx'
       },
       es: {
+        answerKeyBtn: 'Clave (36)',
+        closeBtn: 'Cerrar',
+        modalKicker: 'Referencia del Moderador y Jugador · Cuadra_Final_Report.1.docx',
+        modalTitle: 'Clave Completa de las 36 Preguntas',
         heroSubtitle: 'Montpellier Business School · Caso de Estudio y Quiz',
         heroTitle: 'Creators of Culture: Cuadra',
-        heroDesc: 'Descubre cómo un oficio familiar en León, Guanajuato —con raíces en 1936 y fundación en 1991— construyó una identidad de pieles exóticas entre tradición, estilo de vida y estándares de lujo.',
-        modeHeading: '1. Elige el Modo de Juego',
-        modeAllTitle: 'Las 36 Preguntas',
-        modeAllDesc: 'Reto completo en 6 temas (6 por tema)',
-        modeQuickTitle: 'Ronda Rápida (12)',
-        modeQuickDesc: '2 preguntas por cada uno de los 6 temas',
-        modeThemeTitle: 'Por Tema',
-        modeThemeDesc: 'Enfócate en 1 tema (6 preguntas)',
-        selectThemeLabel: 'Selecciona un Tema',
-        playersHeading: '2. Jugadores',
-        soloBtn: 'Individual',
-        duoBtn: '2 Jugadores (Turnos)',
-        p1Placeholder: 'Nombre Jugador 1',
-        p2Placeholder: 'Nombre Jugador 2',
-        defaultP1: 'Jugador 1',
-        defaultP2: 'Jugador 2',
-        timerHeading: '3. Temporizador',
+        heroDesc: 'Quiz individual basado en Cuadra_Final_Report.1.docx: desde los hermanos Cuadra (Héctor, Fernando y Francisco) en León, Guanajuato y La Potosina de Don Agustín en 1936 hasta el savoir-faire en pieles exóticas y Quintaesencia en Paris Fashion Week (octubre de 2026).',
+        formatHeading: 'Estructura de Ronda (Un Jugador)',
+        roundFormatTitle: '6 Preguntas · 1 Por Tema',
+        roundFormatDesc: '1 pregunta aleatoria de cada uno de los 6 temas en orden mezclado',
+        playerFormatTitle: 'Modo Un Jugador',
+        playerFormatDesc: '1 jugador por ronda con puntaje y racha en vivo',
+        poolStatusTitle: 'Banco de 36 Preguntas',
+        poolStatusDesc: 'Evita repetir preguntas recientes hasta agotar el banco por tema',
+        timerHeading: 'Temporizador',
         timerLabel: '25s por pregunta',
-        timerSub: 'Cuenta regresiva opcional para clase',
-        briefHeading: 'Resumen de Sesión',
-        summaryModeLabel: 'Modo',
-        summaryCountLabel: 'Preguntas',
-        summaryPlayersLabel: 'Formato',
+        timerSub: 'Cuenta regresiva opcional',
+        briefHeading: 'Resumen de Ronda',
+        summaryModeLabel: 'Selección',
+        summaryCountLabel: 'Preguntas / Ronda',
+        summaryPlayersLabel: 'Jugadores',
         summaryTimerLabel: 'Temporizador',
+        modeVal: '1 por tema (aleatorio)',
+        countVal: '6 preguntas',
+        playersVal: '1 Jugador (Solo)',
         timerOnVal: '25s / pregunta',
         timerOffVal: 'Sin límite',
-        soloVal: 'Individual',
-        duoVal: '2 Jugadores',
-        startBtn: 'Comenzar Quiz',
+        startBtn: 'Iniciar Ronda de 6 Preguntas',
         exitBtn: 'Inicio',
         questionOf: (curr, total) => `Pregunta ${curr} de ${total}`,
-        turnBadge: (name) => `Turno de ${name}`,
+        scoreLabel: 'Puntaje',
         streakLabel: 'Racha',
         correctMsg: '¡Correcto! — Savoir-faire confirmado',
         incorrectMsg: 'Casi — Revisa la historia de la casa',
@@ -1305,44 +1404,44 @@
         correctPill: (letter) => `Respuesta: ${letter}`,
         storyHeading: 'Historia y Contexto del Caso',
         nextBtn: 'Siguiente Pregunta',
-        finishBtn: 'Ver Resultados',
-        summaryKicker: 'Sesión Finalizada',
-        summaryTitle: 'Resultados y Desglose por Tema',
-        playAgainBtn: 'Jugar de Nuevo',
-        changeSettingsBtn: 'Cambiar Ajustes',
-        scorePts: (pts, correct, total) => `${pts} pts · ${correct}/${total} aciertos`,
-        winnerBadge: 'Mayor Puntaje',
-        tieBadge: 'Empate',
-        themeBreakdownHeading: 'Precisión por Tema',
+        finishBtn: 'Ver Resumen de Ronda',
+        summaryKicker: 'Ronda Completada',
+        summaryTitle: 'Resumen de Ronda (Un Jugador)',
+        playNextRoundBtn: 'Jugar Siguiente Ronda de 6 Preguntas',
+        changeSettingsBtn: 'Volver al Inicio',
+        finalScoreTitle: 'Puntaje de la Ronda',
+        finalAccuracyTitle: 'Precisión',
+        finalStreakTitle: 'Mejor Racha',
+        themeBreakdownHeading: 'Precisión por Tema (Esta Ronda)',
         missedHeading: 'Revisión de Preguntas Falladas',
-        allCorrectMsg: '¡Respondiste correctamente todas las preguntas de esta sesión!',
+        allCorrectMsg: '¡Respondiste correctamente las 6 preguntas de esta ronda!',
         yourAnswer: 'Tu respuesta',
         noAnswer: 'Sin respuesta (tiempo agotado)',
         rightAnswer: 'Respuesta correcta',
-        footerText: 'Creators of Culture: Cuadra Quiz · Basado en el Caso de León, Guanajuato y el Banco de 36 Preguntas'
+        footerText: 'Creators of Culture: Cuadra Quiz · Edición Un Jugador · Basado en Cuadra_Final_Report.1.docx'
       }
     };
 
-    // Application State
+    // Single-Player Application State with Non-Repeating Per-Theme Question Rotation
     const state = {
       lang: 'en',
-      mode: 'all', // 'all' | 'quick' | 'theme'
-      selectedTheme: 'Chronological',
-      playersMode: 'solo', // 'solo' | 'duo'
-      playerNames: ['Player 1', 'Player 2'],
       timerEnabled: false,
       timerSecondsLeft: 25,
       timerId: null,
+      // Tracks unseen question IDs per theme so every round draws 1 question per theme without repeats until exhausted
+      remainingByTheme: {},
       deck: [],
       currentIndex: 0,
-      currentPlayerIndex: 0,
       answered: false,
+      lastChosenLetter: null,
+      lastWasCorrect: false,
+      lastTimedOut: false,
+      score: 0,
+      correctCount: 0,
       streak: 0,
-      scores: [0, 0],
-      correctCounts: [0, 0],
-      questionCountsPerPlayer: [0, 0],
+      bestStreak: 0,
       themeStats: {}, // { [themeId]: { right: 0, total: 0 } }
-      missed: [] // { question, chosen, timedOut, playerName }
+      missed: [] // { question, chosen, timedOut }
     };
 
     // DOM Element References
@@ -1352,22 +1451,21 @@
       summaryScreen: document.getElementById('summaryScreen'),
       exitToSetupBtn: document.getElementById('exitToSetupBtn'),
       homeLogoBtn: document.getElementById('homeLogoBtn'),
-      themeSelectorBox: document.getElementById('themeSelectorBox'),
-      themeChips: document.getElementById('themeChips'),
-      duoNamesBox: document.getElementById('duoNamesBox'),
-      p1NameInput: document.getElementById('p1NameInput'),
-      p2NameInput: document.getElementById('p2NameInput'),
+      openAnswerKeyBtn: document.getElementById('openAnswerKeyBtn'),
+      closeAnswerKeyBtn: document.getElementById('closeAnswerKeyBtn'),
+      answerKeyModal: document.getElementById('answerKeyModal'),
+      answerKeyBody: document.getElementById('answerKeyBody'),
       timerToggleBtn: document.getElementById('timerToggleBtn'),
       timerKnob: document.getElementById('timerKnob'),
       startQuizBtn: document.getElementById('startQuizBtn'),
       questionCounter: document.getElementById('questionCounter'),
-      activeTurnBadge: document.getElementById('activeTurnBadge'),
+      scoreLabel: document.getElementById('scoreLabel'),
+      scoreValue: document.getElementById('scoreValue'),
       streakLabel: document.getElementById('streakLabel'),
       streakValue: document.getElementById('streakValue'),
       timerBadge: document.getElementById('timerBadge'),
       timerSeconds: document.getElementById('timerSeconds'),
       progressBarFill: document.getElementById('progressBarFill'),
-      scoreboardRow: document.getElementById('scoreboardRow'),
       qThemeBanner: document.getElementById('qThemeBanner'),
       qNumberTag: document.getElementById('qNumberTag'),
       questionText: document.getElementById('questionText'),
@@ -1384,7 +1482,7 @@
       missedHeading: document.getElementById('missedHeading'),
       missedCountBadge: document.getElementById('missedCountBadge'),
       missedList: document.getElementById('missedList'),
-      playAgainBtn: document.getElementById('playAgainBtn'),
+      playNextRoundBtn: document.getElementById('playNextRoundBtn'),
       changeSettingsBtn: document.getElementById('changeSettingsBtn'),
       footerText: document.getElementById('footerText')
     };
@@ -1399,36 +1497,37 @@
       return copy;
     }
 
-    // Build question deck according to selected game mode
-    function buildDeck() {
-      if (state.mode === 'all') {
-        // Keep thematic flow or shuffle within themes while covering all 36
-        let ordered = [];
-        THEMES.forEach(t => {
-          const items = QUESTIONS.filter(q => q.theme === t.id).sort((a, b) => a.num - b.num);
-          ordered = ordered.concat(items);
-        });
-        return ordered;
-      }
-      if (state.mode === 'quick') {
-        // 2 questions from each of the 6 themes = 12 questions
-        let quick = [];
-        THEMES.forEach(t => {
-          const pool = shuffleArray(QUESTIONS.filter(q => q.theme === t.id));
-          quick = quick.concat(pool.slice(0, 2));
-        });
-        return shuffleArray(quick);
-      }
-      // 'theme' mode: all 6 questions for selected theme
-      return QUESTIONS.filter(q => q.theme === state.selectedTheme).sort((a, b) => a.num - b.num);
+    // Ensure every theme has an active pool of unseen questions; refill if exhausted
+    function ensureThemePools() {
+      THEMES.forEach(th => {
+        if (!Array.isArray(state.remainingByTheme[th.id]) || state.remainingByTheme[th.id].length === 0) {
+          const ids = QUESTIONS.filter(q => q.theme === th.id).map(q => q.id);
+          state.remainingByTheme[th.id] = shuffleArray(ids);
+        }
+      });
     }
 
-    // Apply language strings across Lobby, Quiz, and Summary
+    // Draw strictly 1 randomly selected question from each of the 6 themes in randomized order
+    function buildSixQuestionDeck() {
+      ensureThemePools();
+      const picked = [];
+
+      THEMES.forEach(th => {
+        const nextId = state.remainingByTheme[th.id].pop();
+        const found = QUESTIONS.find(q => q.id === nextId);
+        if (found) {
+          picked.push(found);
+        }
+      });
+
+      return shuffleArray(picked);
+    }
+
+    // Apply language strings across Lobby, Quiz, Summary, and Answer Key Modal
     function applyLocalization() {
       const t = UI[state.lang];
       document.documentElement.lang = state.lang;
 
-      // Language toggle pill styling
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.dataset.lang === state.lang;
         btn.className = `lang-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
@@ -1436,23 +1535,22 @@
         }`;
       });
 
+      els.openAnswerKeyBtn.textContent = t.answerKeyBtn;
+      els.closeAnswerKeyBtn.textContent = t.closeBtn;
+      document.getElementById('modalKicker').textContent = t.modalKicker;
+      document.getElementById('modalTitle').textContent = t.modalTitle;
+
       document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
       document.getElementById('heroTitle').textContent = t.heroTitle;
       document.getElementById('heroDesc').textContent = t.heroDesc;
-      document.getElementById('modeHeading').textContent = t.modeHeading;
-      document.getElementById('modeAllTitle').textContent = t.modeAllTitle;
-      document.getElementById('modeAllDesc').textContent = t.modeAllDesc;
-      document.getElementById('modeQuickTitle').textContent = t.modeQuickTitle;
-      document.getElementById('modeQuickDesc').textContent = t.modeQuickDesc;
-      document.getElementById('modeThemeTitle').textContent = t.modeThemeTitle;
-      document.getElementById('modeThemeDesc').textContent = t.modeThemeDesc;
-      document.getElementById('selectThemeLabel').textContent = t.selectThemeLabel;
 
-      document.getElementById('playersHeading').textContent = t.playersHeading;
-      document.querySelector('[data-players="solo"]').textContent = t.soloBtn;
-      document.querySelector('[data-players="duo"]').textContent = t.duoBtn;
-      els.p1NameInput.placeholder = t.p1Placeholder;
-      els.p2NameInput.placeholder = t.p2Placeholder;
+      document.getElementById('formatHeading').textContent = t.formatHeading;
+      document.getElementById('roundFormatTitle').textContent = t.roundFormatTitle;
+      document.getElementById('roundFormatDesc').textContent = t.roundFormatDesc;
+      document.getElementById('playerFormatTitle').textContent = t.playerFormatTitle;
+      document.getElementById('playerFormatDesc').textContent = t.playerFormatDesc;
+      document.getElementById('poolStatusTitle').textContent = t.poolStatusTitle;
+      document.getElementById('poolStatusDesc').textContent = t.poolStatusDesc;
 
       document.getElementById('timerHeading').textContent = t.timerHeading;
       document.getElementById('timerLabel').textContent = t.timerLabel;
@@ -1466,78 +1564,36 @@
 
       els.startQuizBtn.textContent = t.startBtn;
       els.exitToSetupBtn.textContent = t.exitBtn;
+      els.scoreLabel.textContent = t.scoreLabel;
       els.streakLabel.textContent = t.streakLabel;
       els.storyHeading.textContent = t.storyHeading;
 
       document.getElementById('summaryKicker').textContent = t.summaryKicker;
       document.getElementById('summaryTitle').textContent = t.summaryTitle;
-      els.playAgainBtn.textContent = t.playAgainBtn;
+      els.playNextRoundBtn.textContent = t.playNextRoundBtn;
       els.changeSettingsBtn.textContent = t.changeSettingsBtn;
       document.getElementById('themeBreakdownHeading').textContent = t.themeBreakdownHeading;
-      els.missedHeading.textContent = t.missedHeading;
+      document.getElementById('missedHeading').textContent = t.missedHeading;
       els.footerText.textContent = t.footerText;
 
-      renderThemeChips();
       updateSetupSummary();
+      updateHudMetrics();
 
-      // If currently in quiz or summary, re-render current view in chosen language
       if (!els.quizScreen.classList.contains('hidden')) {
         renderQuestion(true);
-        renderScoreboard();
       } else if (!els.summaryScreen.classList.contains('hidden')) {
         renderSummary();
       }
+
+      if (!els.answerKeyModal.classList.contains('hidden')) {
+        renderAnswerKeyModal();
+      }
     }
 
-    // Render theme selection chips in lobby
-    function renderThemeChips() {
-      els.themeChips.innerHTML = '';
-      THEMES.forEach(theme => {
-        const selected = state.selectedTheme === theme.id;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition-all ${
-          selected
-            ? 'border-terracotta bg-terracotta/10 text-espresso ring-1 ring-terracotta'
-            : 'border-borderWarm bg-cream/60 text-umber hover:text-espresso hover:border-espresso/40'
-        }`;
-        btn.textContent = theme[state.lang];
-        btn.addEventListener('click', () => {
-          state.selectedTheme = theme.id;
-          renderThemeChips();
-          updateSetupSummary();
-        });
-        els.themeChips.appendChild(btn);
-      });
-    }
-
-    // Update setup controls visual states and session brief card
+    // Update setup brief card
     function updateSetupSummary() {
       const t = UI[state.lang];
 
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        const active = btn.dataset.mode === state.mode;
-        btn.className = `mode-btn p-4 rounded-xl border text-left transition-all ${
-          active
-            ? 'border-terracotta bg-terracotta/10 ring-1 ring-terracotta'
-            : 'border-borderWarm bg-cream/60 hover:border-espresso/40'
-        }`;
-      });
-
-      els.themeSelectorBox.classList.toggle('hidden', state.mode !== 'theme');
-
-      document.querySelectorAll('.player-mode-btn').forEach(btn => {
-        const active = btn.dataset.players === state.playersMode;
-        btn.className = `player-mode-btn px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all ${
-          active
-            ? 'border-espresso bg-espresso text-ivory'
-            : 'border-borderWarm bg-cream/60 text-umber hover:text-espresso'
-        }`;
-      });
-
-      els.duoNamesBox.classList.toggle('hidden', state.playersMode !== 'duo');
-
-      // Timer switch visual
       els.timerToggleBtn.setAttribute('aria-checked', String(state.timerEnabled));
       els.timerToggleBtn.className = `w-12 h-7 rounded-full transition-colors p-1 ${
         state.timerEnabled ? 'bg-sage' : 'bg-borderWarm'
@@ -1546,54 +1602,45 @@
         state.timerEnabled ? 'translate-x-5' : 'translate-x-0'
       }`;
 
-      // Brief values
-      const activeThemeObj = THEMES.find(th => th.id === state.selectedTheme);
-      let modeLabelText = t.modeAllTitle;
-      let countVal = '36';
-      if (state.mode === 'quick') {
-        modeLabelText = t.modeQuickTitle;
-        countVal = '12';
-      } else if (state.mode === 'theme') {
-        modeLabelText = activeThemeObj ? activeThemeObj[state.lang] : state.selectedTheme;
-        countVal = '6';
-      }
-
-      document.getElementById('summaryModeVal').textContent = modeLabelText;
-      document.getElementById('summaryCountVal').textContent = countVal;
-      document.getElementById('summaryPlayersVal').textContent = state.playersMode === 'solo' ? t.soloVal : t.duoVal;
+      document.getElementById('summaryModeVal').textContent = t.modeVal;
+      document.getElementById('summaryCountVal').textContent = t.countVal;
+      document.getElementById('summaryPlayersVal').textContent = t.playersVal;
       document.getElementById('summaryTimerVal').textContent = state.timerEnabled ? t.timerOnVal : t.timerOffVal;
     }
 
-    // Start a new quiz session
-    function startSession() {
-      clearTimer();
-      const t = UI[state.lang];
-      const p1 = els.p1NameInput.value.trim() || t.defaultP1;
-      const p2 = els.p2NameInput.value.trim() || t.defaultP2;
-      state.playerNames = [p1, p2];
+    // Update live score and streak HUD
+    function updateHudMetrics() {
+      els.scoreValue.textContent = `${state.score} pts`;
+      els.streakValue.textContent = String(state.streak);
+    }
 
-      state.deck = buildDeck();
+    // Start a fresh 6-question single-player round
+    function startRound() {
+      clearTimer();
+      state.deck = buildSixQuestionDeck();
       state.currentIndex = 0;
-      state.currentPlayerIndex = 0;
       state.answered = false;
+      state.lastChosenLetter = null;
+      state.lastWasCorrect = false;
+      state.lastTimedOut = false;
+      state.score = 0;
+      state.correctCount = 0;
       state.streak = 0;
-      state.scores = [0, 0];
-      state.correctCounts = [0, 0];
-      state.questionCountsPerPlayer = [0, 0];
+      state.bestStreak = 0;
       state.missed = [];
 
-      // Initialize theme accuracy stats
       state.themeStats = {};
       THEMES.forEach(th => {
         state.themeStats[th.id] = { right: 0, total: 0 };
       });
+
+      updateHudMetrics();
 
       els.setupScreen.classList.add('hidden');
       els.summaryScreen.classList.add('hidden');
       els.quizScreen.classList.remove('hidden');
       els.exitToSetupBtn.classList.remove('hidden');
 
-      renderScoreboard();
       renderQuestion(false);
     }
 
@@ -1641,15 +1688,6 @@
       const pct = Math.round(((state.currentIndex + (state.answered ? 1 : 0)) / state.deck.length) * 100);
       els.progressBarFill.style.width = `${pct}%`;
 
-      if (state.playersMode === 'duo') {
-        els.activeTurnBadge.classList.remove('hidden');
-        els.activeTurnBadge.textContent = t.turnBadge(state.playerNames[state.currentPlayerIndex]);
-      } else {
-        els.activeTurnBadge.classList.add('hidden');
-      }
-
-      els.streakValue.textContent = String(state.streak);
-
       els.qThemeBanner.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide border ${themeObj.badgeClass}`;
       els.qThemeBanner.textContent = themeObj[state.lang];
       els.qNumberTag.textContent = `#${q.num}`;
@@ -1695,7 +1733,6 @@
         els.nextQuestionBtn.disabled = true;
         startQuestionTimer();
       } else if (state.answered) {
-        // Re-apply feedback colors in new language
         restyleOptionsAfterAnswer(state.lastChosenLetter, state.lastWasCorrect, state.lastTimedOut);
         showStoryPanel(state.lastWasCorrect, state.lastTimedOut, q);
         els.nextQuestionBtn.disabled = false;
@@ -1741,7 +1778,7 @@
       els.storyCaption.textContent = q.photo[state.lang];
     }
 
-    // Handle user selecting an option (or timer expiring)
+    // Handle single-player option selection or timeout
     function handleOptionSelect(chosenLetter, timedOut) {
       if (state.answered) return;
       clearTimer();
@@ -1753,86 +1790,39 @@
       const isCorrect = !timedOut && chosenLetter === q.correct;
       state.lastWasCorrect = isCorrect;
 
-      // Track theme accuracy
       state.themeStats[q.theme].total += 1;
       if (isCorrect) {
         state.themeStats[q.theme].right += 1;
-      }
-
-      // Track player score & streak
-      const pIdx = state.playersMode === 'duo' ? state.currentPlayerIndex : 0;
-      state.questionCountsPerPlayer[pIdx] += 1;
-
-      if (isCorrect) {
         state.streak += 1;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
         const bonus = state.timerEnabled ? Math.max(0, state.timerSecondsLeft) : 0;
-        state.scores[pIdx] += 100 + bonus;
-        state.correctCounts[pIdx] += 1;
+        state.score += 100 + bonus;
+        state.correctCount += 1;
       } else {
         state.streak = 0;
         state.missed.push({
           question: q,
           chosen: chosenLetter,
-          timedOut: timedOut,
-          playerName: state.playersMode === 'duo' ? state.playerNames[pIdx] : null
+          timedOut: timedOut
         });
       }
 
-      els.streakValue.textContent = String(state.streak);
+      updateHudMetrics();
       const pct = Math.round(((state.currentIndex + 1) / state.deck.length) * 100);
       els.progressBarFill.style.width = `${pct}%`;
 
       restyleOptionsAfterAnswer(chosenLetter, isCorrect, timedOut);
       showStoryPanel(isCorrect, timedOut, q);
-      renderScoreboard();
       els.nextQuestionBtn.disabled = false;
     }
 
-    // Render live scoreboard pills
-    function renderScoreboard() {
-      const t = UI[state.lang];
-      els.scoreboardRow.innerHTML = '';
-
-      const count = state.playersMode === 'duo' ? 2 : 1;
-      for (let i = 0; i < count; i++) {
-        const isCurrent = state.playersMode === 'duo' && i === state.currentPlayerIndex && !state.answered;
-        const pill = document.createElement('div');
-        pill.className = `px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm flex items-center gap-2 ${
-          isCurrent
-            ? 'border-terracotta bg-terracotta/10 text-espresso font-semibold'
-            : 'border-borderWarm bg-cream text-espresso'
-        }`;
-
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'font-medium';
-        nameSpan.textContent = state.playerNames[i];
-
-        const scoreSpan = document.createElement('span');
-        scoreSpan.className = 'font-semibold text-terracotta';
-        scoreSpan.textContent = `${state.scores[i]} pts`;
-
-        const accSpan = document.createElement('span');
-        accSpan.className = 'text-xs text-umber';
-        accSpan.textContent = `(${state.correctCounts[i]}/${state.questionCountsPerPlayer[i]})`;
-
-        pill.appendChild(nameSpan);
-        pill.appendChild(scoreSpan);
-        pill.appendChild(accSpan);
-        els.scoreboardRow.appendChild(pill);
-      }
-    }
-
-    // Advance to next question or show final summary
+    // Advance to next question or show round summary
     function handleNext() {
       if (!state.answered) return;
       if (state.currentIndex + 1 < state.deck.length) {
         state.currentIndex += 1;
-        if (state.playersMode === 'duo') {
-          state.currentPlayerIndex = state.currentPlayerIndex === 0 ? 1 : 0;
-        }
         state.answered = false;
         renderQuestion(false);
-        renderScoreboard();
       } else {
         showSummaryScreen();
       }
@@ -1846,53 +1836,54 @@
       renderSummary();
     }
 
-    // Render final scores, theme accuracy breakdown, and missed questions
+    // Render single-player round summary, theme breakdown, and missed questions
     function renderSummary() {
       const t = UI[state.lang];
       els.finalScoresGrid.innerHTML = '';
 
-      const count = state.playersMode === 'duo' ? 2 : 1;
-      const topScore = Math.max(...state.scores.slice(0, count));
-      const isTie = count === 2 && state.scores[0] === state.scores[1];
+      const accuracyPct = Math.round((state.correctCount / Math.max(1, state.deck.length)) * 100);
+      const summaryCards = [
+        {
+          label: t.finalScoreTitle,
+          value: `${state.score} pts`,
+          sub: `${state.correctCount} / ${state.deck.length} ${state.lang === 'en' ? 'correct' : 'aciertos'}`,
+          accent: 'text-terracotta'
+        },
+        {
+          label: t.finalAccuracyTitle,
+          value: `${accuracyPct}%`,
+          sub: t.modeVal,
+          accent: 'text-sage'
+        },
+        {
+          label: t.finalStreakTitle,
+          value: String(state.bestStreak),
+          sub: t.playersVal,
+          accent: 'text-espresso'
+        }
+      ];
 
-      for (let i = 0; i < count; i++) {
+      summaryCards.forEach(item => {
         const card = document.createElement('div');
         card.className = 'p-4 rounded-xl border border-borderWarm bg-cream space-y-1.5';
 
-        const topRow = document.createElement('div');
-        topRow.className = 'flex items-center justify-between gap-2';
+        const lbl = document.createElement('div');
+        lbl.className = 'font-semibold text-xs uppercase tracking-wider text-umber';
+        lbl.textContent = item.label;
 
-        const nameEl = document.createElement('div');
-        nameEl.className = 'font-semibold text-sm text-espresso';
-        nameEl.textContent = state.playerNames[i];
+        const val = document.createElement('div');
+        val.className = `font-editorial text-3xl font-semibold ${item.accent}`;
+        val.textContent = item.value;
 
-        topRow.appendChild(nameEl);
+        const sub = document.createElement('div');
+        sub.className = 'text-xs text-umber';
+        sub.textContent = item.sub;
 
-        if (count === 2) {
-          const badge = document.createElement('span');
-          if (isTie) {
-            badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-ochre/20 text-espresso font-medium';
-            badge.textContent = t.tieBadge;
-          } else if (state.scores[i] === topScore) {
-            badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-sageLight text-sage font-semibold';
-            badge.textContent = t.winnerBadge;
-          }
-          if (badge.textContent) topRow.appendChild(badge);
-        }
-
-        const ptsEl = document.createElement('div');
-        ptsEl.className = 'font-editorial text-3xl font-semibold text-terracotta';
-        ptsEl.textContent = `${state.scores[i]} pts`;
-
-        const subEl = document.createElement('div');
-        subEl.className = 'text-xs text-umber';
-        subEl.textContent = `${state.correctCounts[i]} / ${state.questionCountsPerPlayer[i]} ${state.lang === 'en' ? 'correct' : 'aciertos'}`;
-
-        card.appendChild(topRow);
-        card.appendChild(ptsEl);
-        card.appendChild(subEl);
+        card.appendChild(lbl);
+        card.appendChild(val);
+        card.appendChild(sub);
         els.finalScoresGrid.appendChild(card);
-      }
+      });
 
       // Theme Accuracy Breakdown
       els.themeBreakdownList.innerHTML = '';
@@ -1949,7 +1940,7 @@
           const meta = document.createElement('div');
           meta.className = 'flex flex-wrap items-center justify-between gap-2 text-xs text-umber';
           const thObj = THEMES.find(th => th.id === q.theme);
-          meta.textContent = `${thObj ? thObj[state.lang] : q.theme} · #${q.num}${item.playerName ? ` · ${item.playerName}` : ''}`;
+          meta.textContent = `${thObj ? thObj[state.lang] : q.theme} · #${q.num}`;
 
           const qTitle = document.createElement('div');
           qTitle.className = 'font-medium text-sm sm:text-base text-espresso';
@@ -1984,6 +1975,44 @@
       }
     }
 
+    // Render full 36-question answer key modal grouped by theme
+    function renderAnswerKeyModal() {
+      els.answerKeyBody.innerHTML = '';
+      THEMES.forEach(th => {
+        const section = document.createElement('div');
+        section.className = 'space-y-2.5';
+
+        const heading = document.createElement('div');
+        heading.className = 'flex items-center justify-between border-b border-borderWarm pb-1.5';
+        heading.innerHTML = `<span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold border ${th.badgeClass}">${th[state.lang]}</span><span class="text-xs text-umber">6 ${state.lang === 'en' ? 'questions' : 'preguntas'}</span>`;
+
+        const list = document.createElement('div');
+        list.className = 'grid grid-cols-1 md:grid-cols-2 gap-2.5';
+
+        const items = QUESTIONS.filter(q => q.theme === th.id).sort((a, b) => a.num - b.num);
+        items.forEach(q => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl border border-borderWarm/80 bg-cream/70 text-xs space-y-1';
+          const ansText = q.options[state.lang][q.correct];
+          row.innerHTML = `<div class="font-semibold text-espresso">#${q.num} · ${q.q[state.lang]}</div><div class="text-sage font-semibold">${q.correct}. ${ansText}</div>`;
+          list.appendChild(row);
+        });
+
+        section.appendChild(heading);
+        section.appendChild(list);
+        els.answerKeyBody.appendChild(section);
+      });
+    }
+
+    function openAnswerKey() {
+      renderAnswerKeyModal();
+      els.answerKeyModal.classList.remove('hidden');
+    }
+
+    function closeAnswerKey() {
+      els.answerKeyModal.classList.add('hidden');
+    }
+
     // Return to Setup Lobby
     function goToSetup() {
       clearTimer();
@@ -2002,35 +2031,26 @@
       });
     });
 
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.mode = btn.dataset.mode;
-        updateSetupSummary();
-      });
-    });
-
-    document.querySelectorAll('.player-mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.playersMode = btn.dataset.players;
-        updateSetupSummary();
-      });
-    });
-
     els.timerToggleBtn.addEventListener('click', () => {
       state.timerEnabled = !state.timerEnabled;
       updateSetupSummary();
     });
 
-    els.startQuizBtn.addEventListener('click', startSession);
+    els.startQuizBtn.addEventListener('click', startRound);
     els.nextQuestionBtn.addEventListener('click', handleNext);
-    els.playAgainBtn.addEventListener('click', startSession);
+    els.playNextRoundBtn.addEventListener('click', startRound);
     els.changeSettingsBtn.addEventListener('click', goToSetup);
     els.exitToSetupBtn.addEventListener('click', goToSetup);
     els.homeLogoBtn.addEventListener('click', goToSetup);
+    els.openAnswerKeyBtn.addEventListener('click', openAnswerKey);
+    els.closeAnswerKeyBtn.addEventListener('click', closeAnswerKey);
+    els.answerKeyModal.addEventListener('click', (e) => {
+      if (e.target === els.answerKeyModal) {
+        closeAnswerKey();
+      }
+    });
 
-    // Initialize defaults and render
-    els.p1NameInput.value = UI.en.defaultP1;
-    els.p2NameInput.value = UI.en.defaultP2;
+    // Initialize and render
     applyLocalization();
   </script>
 </body>
